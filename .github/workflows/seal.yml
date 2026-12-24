@@ -36,18 +36,21 @@ jobs:
         run: python scripts/seal.py
 
       - name: Attest sealed round file (Sigstore / GitHub Attestation)
+        if: steps.seal.outputs.skipped != 'true'
         id: attest
         uses: actions/attest@v4
         with:
           subject-path: ${{ steps.seal.outputs.round_file }}
 
       - name: Record attestation URL in index.json
+        if: steps.seal.outputs.skipped != 'true'
         run: |
           python scripts/update_attestation.py \
             --round-id "${{ steps.seal.outputs.round_id }}" \
             --attestation-url "${{ steps.attest.outputs.attestation-url }}"
 
       - name: Commit and push sealed round
+        if: steps.seal.outputs.skipped != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

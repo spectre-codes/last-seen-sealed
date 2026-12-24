@@ -51,8 +51,24 @@ MAX_LAT_ABS = 65.0
 MIN_PRIOR_DISP_KM_24H = 1.5
 MAX_PRIOR_SPEED_MS = 3.0
 MIN_LEAD_TIME_H = 18.0
+MIN_SLOT_SPACING_H = 4.0  # Prevent local timer and GitHub Actions from both sealing the same slot
 MAX_CASES_CAP = 200
 OM_BATCH_COORDS = 25
+
+
+def check_no_duplicate_slot(now_dt: datetime, rounds_dir: Path = ROUNDS_DIR) -> Optional[str]:
+    """Return existing round_id if a round was already sealed within MIN_SLOT_SPACING_H hours."""
+    if not rounds_dir.exists():
+        return None
+    for rf in sorted(rounds_dir.glob("*.json")):
+        try:
+            rdata = json.loads(rf.read_text(encoding="utf-8"))
+            prev_dt = parse_iso(rdata["sealed_at"])
+            if abs((now_dt - prev_dt).total_seconds()) < MIN_SLOT_SPACING_H * 3600:
+                return rdata["round_id"]
+        except Exception:
+            continue
+    return None
 
 
 def select_live_candidates(
@@ -333,11 +349,23 @@ def write_github_outputs(kv: Dict[str, str]) -> None:
 def main():
     parser = argparse.ArgumentParser(description="Seal a new round of 24-hour NOAA buoy predictions.")
     parser.add_argument("--dry-run", action="store_true", help="Run fetch/predict without writing data/ files.")
+    parser.add_argument("--allow-duplicate-slot", action="store_true", help="Bypass 4-hour same-slot guard.")
     args = parser.parse_args()
 
     session = make_session()
     fetch_start = utc_now()
     print(f"=== LAST SEEN SEAL START ({iso_z(fetch_start)}) ===", flush=True)
+
+    if not args.dry_run and not args.allow_duplicate_slot:
+        dup_id = check_no_duplicate_slot(fetch_start)
+        if dup_id is not None:
+            print(
+                f"SKIP: round {dup_id} was already sealed within {MIN_SLOT_SPACING_H:.0f}h "
+                f"(preventing duplicate local/GitHub seal in the same slot).",
+                flush=True,
+            )
+            write_github_outputs({"skipped": "true", "existing_round_id": dup_id})
+            return
 
     rows, used_url = fetch_osmc_drifters(
         session,

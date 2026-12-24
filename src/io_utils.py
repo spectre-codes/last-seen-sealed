@@ -196,19 +196,22 @@ def fetch_open_meteo_marine_batch(
         delay = min(180.0, delay * 1.6)
 
 
-def _load_existing_attestations(index_path: Path) -> Dict[str, Optional[str]]:
+def _load_existing_metadata(index_path: Path) -> Tuple[Dict[str, Optional[str]], Dict[str, List[dict]]]:
     if not index_path.exists():
-        return {}
+        return {}, {}
     try:
         idx = json.loads(index_path.read_text(encoding="utf-8"))
-        return {r["round_id"]: r.get("attestation_url") for r in idx.get("rounds", [])}
+        att = {r["round_id"]: r.get("attestation_url") for r in idx.get("rounds", [])}
+        proofs = {r["round_id"]: r["proofs"] for r in idx.get("rounds", []) if "proofs" in r}
+        return att, proofs
     except Exception:
-        return {}
+        return {}, {}
 
 
 def rebuild_index_and_regions(
     data_dir: Path = DATA_DIR,
     attestation_overrides: Optional[Dict[str, str]] = None,
+    proofs_overrides: Optional[Dict[str, List[dict]]] = None,
     now_dt: Optional[datetime] = None,
 ) -> Tuple[dict, dict]:
     """
@@ -224,9 +227,11 @@ def rebuild_index_and_regions(
     scores_dir.mkdir(parents=True, exist_ok=True)
 
     now_str = iso_z(now_dt or utc_now())
-    existing_att = _load_existing_attestations(index_path)
+    existing_att, existing_proofs = _load_existing_metadata(index_path)
     if attestation_overrides:
         existing_att.update(attestation_overrides)
+    if proofs_overrides:
+        existing_proofs.update(proofs_overrides)
 
     round_files = sorted(rounds_dir.glob("*.json"))
     round_entries = []
@@ -293,7 +298,7 @@ def rebuild_index_and_regions(
         else:
             r_status = "scored"
 
-        round_entries.append({
+        entry = {
             "round_id": rid,
             "sealed_at": sealed_at,
             "t_target_min": t_target_min,
@@ -307,7 +312,10 @@ def rebuild_index_and_regions(
             "score_path": score_path,
             "sha256": file_sha256(rf),
             "attestation_url": existing_att.get(rid),
-        })
+        }
+        if rid in existing_proofs:
+            entry["proofs"] = existing_proofs[rid]
+        round_entries.append(entry)
 
     # Compute deduplicated overall totals
     scored_list = list(dedup_scored.values())
