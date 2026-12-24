@@ -1,0 +1,10 @@
+[Unit]
+Description=LAST SEEN: Score sealed NOAA buoy predictions and upgrade pending OpenTimestamps proofs
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/war-daddy/Projects/GenHacks/last-seen-sealed
+ExecStart=/home/war-daddy/Projects/GenHacks/last-seen-sealed/scripts/run_local_score.sh
+TimeoutStartSec=2100

@@ -1,0 +1,10 @@
+[Unit]
+Description=LAST SEEN: Score sealed buoys every 3 hours (catches up late from NOAA archive if laptop was off)
+
+[Timer]
+OnCalendar=*-*-* 00/3:47:00 UTC
+Persistent=true
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target

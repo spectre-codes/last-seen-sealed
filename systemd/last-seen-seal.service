@@ -1,0 +1,10 @@
+[Unit]
+Description=LAST SEEN: Seal 24h NOAA buoy predictions locally (RFC 3161 + OpenTimestamps)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/war-daddy/Projects/GenHacks/last-seen-sealed
+ExecStart=/home/war-daddy/Projects/GenHacks/last-seen-sealed/scripts/run_local_seal.sh
+TimeoutStartSec=2100

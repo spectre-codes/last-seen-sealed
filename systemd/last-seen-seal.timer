@@ -1,0 +1,11 @@
+[Unit]
+Description=LAST SEEN: Seal 24h NOAA buoy predictions at 05:17 and 17:17 UTC (never backdates missed slots)
+
+[Timer]
+OnCalendar=*-*-* 05:17:00 UTC
+OnCalendar=*-*-* 17:17:00 UTC
+Persistent=false
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target
