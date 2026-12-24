@@ -1,0 +1,225 @@
+{
+  "new_days": [
+    "2026-06-28",
+    "2026-07-28",
+    "2026-08-28",
+    "2026-09-20",
+    "2026-10-05",
+    "2026-10-28",
+    "2026-11-18",
+    "2026-12-02",
+    "2026-12-20"
+  ],
+  "open_meteo_coords_fetched": 1750,
+  "open_meteo_429_retries": 4,
+  "drop_log": {
+    "buoy_day:missing_24h_truth_fix": 5,
+    "buoy_day:missing_prior_fix": 31,
+    "buoy_day:missing_t0_fix": 23,
+    "buoy_day:polar_lat_gt_65": 39,
+    "buoy_day:stuck_before_t0_lt_1.5km_day": 71,
+    "final_scored_unique_buoys_all": 264,
+    "final_scored_unique_buoys_strictly_new": 68,
+    "total_unique_buoys_seen_9days": 294,
+    "unique_buoys_dropped_pre_t0": 30,
+    "unique_buoys_passing_pre_t0": 264
+  },
+  "all_buoys": {
+    "label": "all_9_new_days_buoys",
+    "n": 264,
+    "n_days": 9,
+    "median_miss_naive_km": 18.27,
+    "median_miss_b_km": 13.27,
+    "median_miss_idea1_km": 11.64,
+    "model_closer_count": 175,
+    "model_closer_pct": 66.3,
+    "baseline": {
+      "found_a": 79,
+      "found_b": 108,
+      "found_b_transit": 111,
+      "gain_b_vs_a": 29,
+      "gain_pct_pts": 10.98,
+      "day_ci95_pct_pts": [
+        0.0,
+        27.4
+      ],
+      "day_ci95_transit_pct_pts": [
+        1.33,
+        27.62
+      ],
+      "verdict": "FAIL"
+    },
+    "idea1_part_way_75": {
+      "found_b": 108,
+      "found_idea1": 135,
+      "gain_vs_b": 27,
+      "gain_pct_pts": 10.23,
+      "day_ci95_pct_pts": [
+        4.19,
+        14.44
+      ],
+      "found_b_transit": 111,
+      "found_idea1_transit": 136,
+      "day_ci95_transit_pct_pts": [
+        4.19,
+        13.21
+      ],
+      "verdict": "PASS"
+    },
+    "idea2_nearby_buoys": {
+      "n_targets_with_neighbour_100km": 88,
+      "pct_of_subset": 33.3,
+      "n_days_with_neighbour_100km": 9,
+      "mean_miss_b_km": 16.05,
+      "mean_miss_idea2_km": 8.97,
+      "mean_miss_reduction_km": 7.08,
+      "day_ci95_miss_reduction_km": [
+        4.26,
+        8.0
+      ],
+      "median_miss_b_km": 14.39,
+      "median_miss_idea2_km": 8.07,
+      "found_b": 33,
+      "found_idea2": 61,
+      "found_b_transit": 31,
+      "found_idea2_transit": 57,
+      "verdict": "PASS"
+    }
+  },
+  "strictly_new_buoys": {
+    "label": "strictly_new_buoys_only",
+    "n": 68,
+    "n_days": 8,
+    "median_miss_naive_km": 23.82,
+    "median_miss_b_km": 14.52,
+    "median_miss_idea1_km": 12.62,
+    "model_closer_count": 47,
+    "model_closer_pct": 69.1,
+    "baseline": {
+      "found_a": 18,
+      "found_b": 22,
+      "found_b_transit": 16,
+      "gain_b_vs_a": 4,
+      "gain_pct_pts": 5.88,
+      "day_ci95_pct_pts": [
+        -3.33,
+        18.52
+      ],
+      "day_ci95_transit_pct_pts": [
+        -11.45,
+        20.01
+      ],
+      "verdict": "FAIL"
+    },
+    "idea1_part_way_75": {
+      "found_b": 22,
+      "found_idea1": 29,
+      "gain_vs_b": 7,
+      "gain_pct_pts": 10.29,
+      "day_ci95_pct_pts": [
+        -5.88,
+        19.18
+      ],
+      "found_b_transit": 16,
+      "found_idea1_transit": 22,
+      "day_ci95_transit_pct_pts": [
+        -10.53,
+        14.69
+      ],
+      "verdict": "FAIL"
+    },
+    "idea2_nearby_buoys": {
+      "n_targets_with_neighbour_100km": 41,
+      "pct_of_subset": 60.3,
+      "n_days_with_neighbour_100km": 5,
+      "mean_miss_b_km": 16.77,
+      "mean_miss_idea2_km": 7.11,
+      "mean_miss_reduction_km": 9.65,
+      "day_ci95_miss_reduction_km": [
+        3.7,
+        11.54
+      ],
+      "median_miss_b_km": 14.53,
+      "median_miss_idea2_km": 6.99,
+      "found_b": 14,
+      "found_idea2": 36,
+      "found_b_transit": 9,
+      "found_idea2_transit": 31,
+      "verdict": "PASS"
+    }
+  },
+  "day_breakdown": {
+    "2026-06-28": {
+      "n": 29,
+      "n_strictly_new": 0,
+      "found_a": 4,
+      "found_b": 13,
+      "found_idea1": 16,
+      "n_with_nb_100km": 5
+    },
+    "2026-07-28": {
+      "n": 86,
+      "n_strictly_new": 38,
+      "found_a": 30,
+      "found_b": 29,
+      "found_idea1": 40,
+      "n_with_nb_100km": 50
+    },
+    "2026-08-28": {
+      "n": 26,
+      "n_strictly_new": 5,
+      "found_a": 7,
+      "found_b": 13,
+      "found_idea1": 16,
+      "n_with_nb_100km": 7
+    },
+    "2026-09-20": {
+      "n": 24,
+      "n_strictly_new": 1,
+      "found_a": 5,
+      "found_b": 10,
+      "found_idea1": 11,
+      "n_with_nb_100km": 4
+    },
+    "2026-10-05": {
+      "n": 21,
+      "n_strictly_new": 4,
+      "found_a": 8,
+      "found_b": 12,
+      "found_idea1": 12,
+      "n_with_nb_100km": 3
+    },
+    "2026-10-28": {
+      "n": 18,
+      "n_strictly_new": 5,
+      "found_a": 3,
+      "found_b": 12,
+      "found_idea1": 11,
+      "n_with_nb_100km": 2
+    },
+    "2026-11-18": {
+      "n": 14,
+      "n_strictly_new": 1,
+      "found_a": 2,
+      "found_b": 7,
+      "found_idea1": 7,
+      "n_with_nb_100km": 2
+    },
+    "2026-12-02": {
+      "n": 32,
+      "n_strictly_new": 9,
+      "found_a": 14,
+      "found_b": 10,
+      "found_idea1": 17,
+      "n_with_nb_100km": 11
+    },
+    "2026-12-20": {
+      "n": 14,
+      "n_strictly_new": 5,
+      "found_a": 6,
+      "found_b": 2,
+      "found_idea1": 5,
+      "n_with_nb_100km": 4
+    }
+  }
+}
