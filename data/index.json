@@ -1,0 +1,24 @@
+{
+  "schema": "last-seen-index/1",
+  "updated_at": "2026-12-24T19:34:57Z",
+  "rounds": [],
+  "totals": {
+    "n_scored": 0,
+    "found_a": 0,
+    "found_b": 0,
+    "median_miss_last_seen_km": null,
+    "median_miss_app_km": null,
+    "alt_totals": {
+      "plain_current": {
+        "n_scored": 0,
+        "found": 0,
+        "median_miss_km": null
+      },
+      "part_way_75": {
+        "n_scored": 0,
+        "found": 0,
+        "median_miss_km": null
+      }
+    }
+  }
+}
