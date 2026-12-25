@@ -1,6 +1,29 @@
 {
   "schema": "last-seen-regions/1",
-  "updated_at": "2026-12-25T17:17:41Z",
+  "updated_at": "2026-12-25T18:48:39Z",
   "min_distinct_buoys": 20,
-  "regions": []
+  "regions": [
+    {
+      "basin": "North Pacific",
+      "status": "not enough data",
+      "scored_cases": 1,
+      "distinct_buoys": 1,
+      "median_miss_last_seen_km": 35.24,
+      "median_miss_app_km": 37.44,
+      "found_a": 0,
+      "found_b": 0,
+      "alt_scores": {
+        "plain_current": {
+          "scored_cases": 1,
+          "median_miss_km": 32.15,
+          "found": 0
+        },
+        "part_way_75": {
+          "scored_cases": 1,
+          "median_miss_km": 26.83,
+          "found": 0
+        }
+      }
+    }
+  ]
 }
