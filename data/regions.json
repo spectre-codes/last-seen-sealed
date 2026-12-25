@@ -1,6 +1,6 @@
 {
   "schema": "last-seen-regions/1",
-  "updated_at": "2026-12-25T18:48:39Z",
+  "updated_at": "2026-12-25T18:57:17Z",
   "min_distinct_buoys": 20,
   "regions": [
     {
@@ -21,6 +21,11 @@
         "part_way_75": {
           "scored_cases": 1,
           "median_miss_km": 26.83,
+          "found": 0
+        },
+        "next-method-1": {
+          "scored_cases": 0,
+          "median_miss_km": null,
           "found": 0
         }
       }

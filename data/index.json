@@ -1,6 +1,6 @@
 {
   "schema": "last-seen-index/1",
-  "updated_at": "2026-12-25T18:48:39Z",
+  "updated_at": "2026-12-25T18:57:17Z",
   "rounds": [
     {
       "round_id": "2026-12-24T19-47Z",
@@ -69,6 +69,39 @@
           "confirmed_at": "2026-12-25T18:48:39Z"
         }
       ]
+    },
+    {
+      "round_id": "2026-12-25T18-56Z",
+      "sealed_at": "2026-12-25T18:56:21Z",
+      "t_target_min": "2026-12-26T15:00:00Z",
+      "t_target_max": "2026-12-26T17:04:00Z",
+      "n_cases": 105,
+      "n_scored": 0,
+      "n_pending": 105,
+      "n_no_fix": 0,
+      "status": "open",
+      "seal_path": "data/rounds/2026-12-25T18-56Z.json",
+      "score_path": null,
+      "sha256": "0bc0a68d861630c7e83198507a04960487d67a653ec893e8558191d01cc0d479",
+      "attestation_url": null,
+      "proofs": [
+        {
+          "type": "rfc3161",
+          "authority": "freetsa.org",
+          "path": "data/rounds/2026-12-25T18-56Z.json.tsr",
+          "ca_cert_path": "certs/freetsa/cacert.pem",
+          "tsa_cert_path": "certs/freetsa/tsa.crt",
+          "time": "2026-12-25T18:57:04Z",
+          "status": "verified"
+        },
+        {
+          "type": "opentimestamps",
+          "authority": "opentimestamps.org (Bitcoin calendars)",
+          "path": "data/rounds/2026-12-25T18-56Z.json.ots",
+          "time": "2026-12-25T18:57:05Z",
+          "status": "pending_bitcoin_confirmation"
+        }
+      ]
     }
   ],
   "totals": {
@@ -87,6 +120,11 @@
         "n_scored": 1,
         "found": 0,
         "median_miss_km": 26.83
+      },
+      "next-method-1": {
+        "n_scored": 0,
+        "found": 0,
+        "median_miss_km": null
       }
     }
   }
