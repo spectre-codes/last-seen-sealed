@@ -1,6 +1,6 @@
 {
   "schema": "last-seen-index/1",
-  "updated_at": "2026-12-24T19:47:45Z",
+  "updated_at": "2026-12-25T06:55:53Z",
   "rounds": [
     {
       "round_id": "2026-12-24T19-47Z",
@@ -31,7 +31,8 @@
           "authority": "opentimestamps.org (Bitcoin calendars)",
           "path": "data/rounds/2026-12-24T19-47Z.json.ots",
           "time": "2026-12-24T19:47:36Z",
-          "status": "pending_bitcoin_confirmation"
+          "status": "confirmed",
+          "confirmed_at": "2026-12-25T06:55:53Z"
         }
       ]
     }
