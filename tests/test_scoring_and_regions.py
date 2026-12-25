@@ -2,6 +2,7 @@
 """Unit tests for seal guards, per-buoy scoring state machine, antimeridian interpolation, dedup, and regions.json."""
 
 import json
+import math
 import sys
 import tempfile
 from datetime import datetime, timedelta, timezone
@@ -13,6 +14,7 @@ sys.path.insert(0, str(ROOT))
 from scripts.score import resolve_truth_position, score_all_rounds
 from scripts.seal import verify_min_lead_time
 from src.io_utils import iso_z
+from src.model import latlon_to_xy_km, predict_next_method_1, score_next_method_1, xy_km_to_latlon
 
 
 def dt(s: str) -> datetime:
@@ -191,8 +193,112 @@ def test_end_to_end_scoring_dedup_and_regions():
         assert res2["index"]["rounds"][0]["status"] == "scored"
 
 
+def test_next_method_1_reference_cases_and_dedup():
+    """Verify predict_next_method_1 + score_next_method_1 agree on all 24 reference cases and UTC-day dedup."""
+    ref_path = ROOT / "src" / "reference_cases.json"
+    R = json.loads(ref_path.read_text(encoding="utf-8"))
+    tags = ("C", "N", "S", "E", "W")
+    for r in R["cases"]:
+        lat0, lon0 = r["lat0"], r["lon0"]
+        t0 = datetime.fromisoformat(r["start_utc"]).replace(tzinfo=timezone.utc)
+        hours_utc = [(t0 + timedelta(hours=h)).strftime("%Y-%m-%dT%H:00") for h in range(25)]
+
+        # Convert reference m/s u,v (TOWARDS) -> API vel_kmh, dir_deg (TOWARDS)
+        stencil = {}
+        for idx, tag in enumerate(tags):
+            vel_kmh = []
+            dir_deg = []
+            for uu, vv in zip(r["u"][idx], r["v"][idx]):
+                spd_kmh = math.hypot(uu, vv) * 3.6
+                ang = math.degrees(math.atan2(uu, vv)) % 360.0
+                vel_kmh.append(spd_kmh)
+                dir_deg.append(ang)
+            stencil[tag] = {"lat": lat0, "lon": lon0, "vel_kmh": vel_kmh, "dir_deg": dir_deg}
+
+        # Convert reference m/s wind_u,wind_v (TOWARDS) -> API wind_speed_10m (m/s), wind_direction_10m (FROM)
+        w_spd = []
+        w_dir = []
+        for wu, wv in zip(r["wind_u"], r["wind_v"]):
+            w_spd.append(math.hypot(wu, wv))
+            # Blowing TOWARDS (wu, wv) -> coming FROM (-wu, -wv)
+            w_dir.append(math.degrees(math.atan2(-wu, -wv)) % 360.0)
+        # Pad 25th hour (not used by predict_next_method_1's 24h wind window)
+        w_spd.append(w_spd[-1])
+        w_dir.append(w_dir[-1])
+
+        pred = predict_next_method_1(
+            lat0, lon0, hours_utc, stencil, iso_z(t0), hours_utc, w_spd, w_dir
+        )
+        assert pred is not None, f"Unexpected None for {r['buoy']}"
+        px, py = latlon_to_xy_km(pred["lat"], pred["lon"], lat0, lon0)
+        assert math.dist((px, py), r["predicted_km"]) < 0.05, (r["buoy"], (px, py), r["predicted_km"])
+
+        lat_t, lon_t = xy_km_to_latlon(r["true_km"][0], r["true_km"][1], lat0, lon0)
+        sc = score_next_method_1(lat0, lon0, pred["lat"], pred["lon"], lat_t, lon_t)
+        assert sc["found"] == r["found"], (r["buoy"], sc, r["found"])
+
+    # Per-predictor UTC-day dedup: Round 1 lacks next-method-1, Round 2 same UTC day has it, Round 3 same day also has it
+    with tempfile.TemporaryDirectory() as tmp:
+        data_dir = Path(tmp) / "data"
+        (data_dir / "rounds").mkdir(parents=True)
+
+        def make_round(rid, sealed_at, has_nm1, nm1_lat):
+            alts = {
+                "plain_current": {"lat": 10.2, "lon": 50.0},
+                "part_way_75": {"lat": 10.15, "lon": 50.0},
+            }
+            if has_nm1:
+                alts["next-method-1"] = {"lat": nm1_lat, "lon": 50.0}
+            return {
+                "schema": "last-seen-round/1",
+                "round_id": rid,
+                "sealed_at": sealed_at,
+                "code_commit": "abc",
+                "config": {"alpha_c": 1.15},
+                "cases": [{
+                    "case_id": f"{rid}:B1",
+                    "platform_code": "B1",
+                    "basin": "Indian Ocean",
+                    "t0": "2026-12-25T15:00:00Z",
+                    "lat0": 10.0,
+                    "lon0": 50.0,
+                    "t_target": "2026-12-26T15:00:00Z",
+                    "lat_pred": 10.25,
+                    "lon_pred": 50.0,
+                    "alt_predictions": alts,
+                    "hours_utc": [],
+                    "marine_stencil": {},
+                    "coastal_stencil_nulls": [],
+                    "waves": None,
+                }],
+            }
+
+        # Round 1 (no next-method-1), Round 2 (has next-method-1 at truth -> found=True),
+        # Round 3 (later same UTC day, next-method-1 far away -> must NOT overwrite Round 2!)
+        (data_dir / "rounds" / "2026-12-25T17-17Z.json").write_text(json.dumps(make_round("2026-12-25T17-17Z", "2026-12-25T17:17:00Z", False, 10.0)))
+        (data_dir / "rounds" / "2026-12-25T19-00Z.json").write_text(json.dumps(make_round("2026-12-25T19-00Z", "2026-12-25T19:00:00Z", True, 10.20)))
+        (data_dir / "rounds" / "2026-12-25T21-00Z.json").write_text(json.dumps(make_round("2026-12-25T21-00Z", "2026-12-25T21:00:00Z", True, 12.00)))
+        # Verify a subfolder like wind_raw.json inside data/rounds/<rid>/ is ignored by glob("*.json")
+        (data_dir / "rounds" / "2026-12-25T19-00Z").mkdir()
+        (data_dir / "rounds" / "2026-12-25T19-00Z" / "wind_raw.json").write_text("{}")
+
+        def fake_fetch(_a, _b):
+            return [
+                ("B1", "2026-12-26T14:00:00Z", 10.19, 50.0),
+                ("B1", "2026-12-26T16:00:00Z", 10.21, 50.0),
+            ]
+
+        res = score_all_rounds(data_dir, now_dt=dt("2026-12-26T19:00:00Z"), obs_fetcher=fake_fetch)
+        nm_tot = res["index"]["totals"]["alt_totals"]["next-method-1"]
+        assert nm_tot["n_scored"] == 1 and nm_tot["found"] == 1, f"Unexpected next-method-1 totals: {nm_tot}"
+        assert res["index"]["totals"]["n_scored"] == 1
+        reg_nm = res["regions"]["regions"][0]["alt_scores"]["next-method-1"]
+        assert reg_nm["scored_cases"] == 1 and reg_nm["found"] == 1, f"Unexpected region next-method-1: {reg_nm}"
+
+
 if __name__ == "__main__":
     test_min_lead_time_refusal()
     test_truth_resolution_rules()
     test_end_to_end_scoring_dedup_and_regions()
+    test_next_method_1_reference_cases_and_dedup()
     print("ALL SCORING & REGIONS TESTS PASSED")

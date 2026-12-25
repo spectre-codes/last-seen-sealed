@@ -14,9 +14,11 @@ Locked main parameters (tuned on 55 Jan-May 2026 NOAA buoys, tested blind on 173
 
 import math
 from datetime import datetime, timezone
-from typing import Dict, Tuple
+from typing import Dict, List, Optional, Tuple
 
 import numpy as np
+
+from src import new_method
 
 # Frozen main model config
 FROZEN_CONFIG = {
@@ -359,6 +361,83 @@ def score_single_target(
     if travel_paid:
         trk = transit_adjusted_track((0.0, 0.0), trk, fuel_km)
     d = point_to_polyline_dist(x_true, y_true, trk)
+    return {
+        "miss_km": round(haversine_km(lat_alt, lon_alt, lat_true, lon_true), 2),
+        "found": bool(d <= r_sight_km),
+    }
+
+
+def predict_next_method_1(
+    lat0: float,
+    lon0: float,
+    hours_utc: list,
+    marine_stencil: Dict[str, dict],
+    t_start: str,
+    wind_time: List[str],
+    wind_speed_ms: List[Optional[float]],
+    wind_dir_deg: List[Optional[float]],
+) -> Optional[dict]:
+    """
+    Compute next-method-1 prediction by calling src.new_method.predict() unchanged.
+    - u, v: 5 lists (C, N, S, E, W) of 25 hourly currents from t0 to t0+24h, interpolated to t0
+      via interp_time, in m/s, direction = TOWARDS. Missing coastal neighbor falls back to C.
+    - wind_u, wind_v: 24 hourly 10m winds from t0 to t0+23h in m/s, direction = blowing TOWARDS
+      (wind_u = -speed*sin(dir), wind_v = -speed*cos(dir) because API wind direction is FROM).
+    Returns None if any required wind hour is missing or null.
+    """
+    w_idx = {ts: idx for idx, ts in enumerate(wind_time)}
+    spd_aligned: List[float] = []
+    dir_aligned: List[float] = []
+    for h in hours_utc:
+        wi = w_idx.get(h)
+        if wi is None or wind_speed_ms[wi] is None or wind_dir_deg[wi] is None:
+            return None
+        spd_aligned.append(float(wind_speed_ms[wi]))
+        dir_aligned.append(float(wind_dir_deg[wi]))
+
+    t_s = parse_iso(t_start)
+    h0_str = hours_utc[0]
+    h0 = parse_iso(h0_str if h0_str.endswith("Z") else h0_str + ":00Z")
+    t_start_h = (t_s - h0).total_seconds() / 3600.0
+
+    u_5: List[List[float]] = []
+    v_5: List[List[float]] = []
+    for tag in ("C", "N", "S", "E", "W"):
+        st = marine_stencil.get(tag, marine_stencil["C"])
+        vel_ms = np.array(st["vel_kmh"], dtype=np.float64) / 3.6
+        rad = np.radians(np.array(st["dir_deg"], dtype=np.float64))
+        u_arr = vel_ms * np.sin(rad)
+        v_arr = vel_ms * np.cos(rad)
+        u_5.append([interp_time(u_arr, t_start_h + float(h)) for h in range(25)])
+        v_5.append([interp_time(v_arr, t_start_h + float(h)) for h in range(25)])
+
+    w_spd = np.array(spd_aligned, dtype=np.float64)
+    w_rad = np.radians(np.array(dir_aligned, dtype=np.float64))
+    wu_arr = -w_spd * np.sin(w_rad)
+    wv_arr = -w_spd * np.cos(w_rad)
+    wind_u = [interp_time(wu_arr, t_start_h + float(h)) for h in range(24)]
+    wind_v = [interp_time(wv_arr, t_start_h + float(h)) for h in range(24)]
+
+    px, py = new_method.predict(u_5, v_5, wind_u, wind_v, lat0)
+    lat_pred, lon_pred = xy_km_to_latlon(px, py, lat0, lon0)
+    return {"lat": round(lat_pred, 5), "lon": round(lon_pred, 5)}
+
+
+def score_next_method_1(
+    lat0: float,
+    lon0: float,
+    lat_alt: float,
+    lon_alt: float,
+    lat_true: float,
+    lon_true: float,
+    fuel_km: float = FUEL_KM,
+    r_sight_km: float = R_SIGHT_KM,
+) -> dict:
+    """Score next-method-1 using new_method.search_path() and new_method.closest() unchanged."""
+    x_alt, y_alt = latlon_to_xy_km(lat_alt, lon_alt, lat0, lon0)
+    x_true, y_true = latlon_to_xy_km(lat_true, lon_true, lat0, lon0)
+    path = new_method.search_path(x_alt, y_alt, lat0, tank=fuel_km)
+    d = new_method.closest(path, x_true, y_true)
     return {
         "miss_km": round(haversine_km(lat_alt, lon_alt, lat_true, lon_true), 2),
         "found": bool(d <= r_sight_km),

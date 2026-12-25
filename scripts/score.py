@@ -38,6 +38,7 @@ from src.model import (
     R_SIGHT_KM,
     TRACK_SPACING_KM,
     parse_iso,
+    score_next_method_1,
     score_search_pair,
     score_single_target,
     wrap_lon,
@@ -111,18 +112,30 @@ def score_case_record(round_case: dict, lat_true: float, lon_true: float) -> dic
     if alt_preds:
         alt_scores = {}
         for name, pt in alt_preds.items():
-            alt_scores[name] = score_single_target(
-                round_case["lat0"],
-                round_case["lon0"],
-                pt["lat"],
-                pt["lon"],
-                lat_true,
-                lon_true,
-                fuel_km=FUEL_KM,
-                r_sight_km=R_SIGHT_KM,
-                spacing_km=TRACK_SPACING_KM,
-                travel_paid=True,
-            )
+            if name == "next-method-1":
+                alt_scores[name] = score_next_method_1(
+                    round_case["lat0"],
+                    round_case["lon0"],
+                    pt["lat"],
+                    pt["lon"],
+                    lat_true,
+                    lon_true,
+                    fuel_km=FUEL_KM,
+                    r_sight_km=R_SIGHT_KM,
+                )
+            else:
+                alt_scores[name] = score_single_target(
+                    round_case["lat0"],
+                    round_case["lon0"],
+                    pt["lat"],
+                    pt["lon"],
+                    lat_true,
+                    lon_true,
+                    fuel_km=FUEL_KM,
+                    r_sight_km=R_SIGHT_KM,
+                    spacing_km=TRACK_SPACING_KM,
+                    travel_paid=True,
+                )
 
     return {
         "case_id": round_case["case_id"],

@@ -21,8 +21,10 @@ sys.path.insert(0, str(ROOT))
 
 from src.io_utils import (
     DATA_DIR,
+    OM_FORECAST_URL,
     ROUNDS_DIR,
     current_git_commit,
+    fetch_open_meteo_forecast_wind_batch,
     fetch_open_meteo_marine_batch,
     fetch_osmc_drifters,
     file_sha256,
@@ -38,6 +40,7 @@ from src.model import (
     haversine_km,
     parse_iso,
     predict_case,
+    predict_next_method_1,
     wrap_lon,
 )
 
@@ -166,9 +169,9 @@ def fetch_currents_and_waves(
     session,
     candidates: List[dict],
     drop_log: Dict[str, int],
-) -> Tuple[List[dict], int]:
+) -> Tuple[List[dict], int, dict]:
     if not candidates:
-        return [], 0
+        return [], 0, {}
 
     min_t0 = min(c["t0_dt"] for c in candidates)
     max_tt = max(c["t_target_dt"] for c in candidates)
@@ -201,6 +204,7 @@ def fetch_currents_and_waves(
 
     marine_by_pid: Dict[str, Dict[str, dict]] = {c["platform_code"]: {} for c in candidates}
     waves_by_pid: Dict[str, dict] = {}
+    wind_raw_by_pid: Dict[str, dict] = {}
     total_429 = 0
 
     # Batch currents (25 coords per request = 5 buoys)
@@ -246,8 +250,24 @@ def fetch_currents_and_waves(
             }
         time.sleep(0.8)
 
+    # Batch 10m wind forecast at centre (25 buoys per request) for next-method-1
+    for i in range(0, len(w_lats), OM_BATCH_COORDS):
+        items, n429 = fetch_open_meteo_forecast_wind_batch(
+            session,
+            w_lats[i:i + OM_BATCH_COORDS],
+            w_lons[i:i + OM_BATCH_COORDS],
+            start_date,
+            end_date,
+        )
+        total_429 += n429
+        for pid, item in zip(w_pids[i:i + OM_BATCH_COORDS], items):
+            wind_raw_by_pid[pid] = item
+        time.sleep(0.8)
+
     sealed_cases: List[dict] = []
+    sealed_wind_raw: Dict[str, dict] = {}
     null_current_drops = 0
+    null_wind_omits = 0
 
     for c in candidates:
         pid = c["platform_code"]
@@ -316,6 +336,28 @@ def fetch_currents_and_waves(
             c["lat0"], c["lon0"], req_hours, stencil_clean, c["t0"], c["t_target"]
         )
 
+        # next-method-1 prediction using unchanged new_method.predict() + Open-Meteo forecast wind
+        wind_item = wind_raw_by_pid.get(pid)
+        if wind_item is not None:
+            sealed_wind_raw[pid] = wind_item
+            wh = wind_item.get("hourly", {})
+            nm1 = predict_next_method_1(
+                c["lat0"],
+                c["lon0"],
+                req_hours,
+                stencil_clean,
+                c["t0"],
+                wh.get("time", []),
+                wh.get("wind_speed_10m", []),
+                wh.get("wind_direction_10m", []),
+            )
+            if nm1 is not None:
+                pred["alt_predictions"]["next-method-1"] = nm1
+            else:
+                null_wind_omits += 1
+        else:
+            null_wind_omits += 1
+
         sealed_cases.append({
             "case_id": "",  # filled once round_id is finalized
             "platform_code": pid,
@@ -334,8 +376,20 @@ def fetch_currents_and_waves(
         })
 
     drop_log["open_meteo_null_marine_current"] = null_current_drops
+    drop_log["open_meteo_null_wind_omitted_next_method_1"] = null_wind_omits
     drop_log["final_sealed_cases"] = len(sealed_cases)
-    return sealed_cases, total_429
+    wind_bundle = {
+        "source_url": OM_FORECAST_URL,
+        "params_template": {
+            "hourly": "wind_speed_10m,wind_direction_10m",
+            "wind_speed_unit": "ms",
+            "start_date": start_date,
+            "end_date": end_date,
+            "timezone": "UTC",
+        },
+        "by_platform_code": sealed_wind_raw,
+    }
+    return sealed_cases, total_429, wind_bundle
 
 
 def write_github_outputs(kv: Dict[str, str]) -> None:
@@ -380,8 +434,9 @@ def main():
     if not candidates:
         raise RuntimeError(f"0 drifting buoys passed pre-t0 filters (drop_log={drop_log}). Sealing nothing.")
 
-    cases, total_429 = fetch_currents_and_waves(session, candidates, drop_log)
-    print(f"Final valid cases: {len(cases)} (Open-Meteo 429 retries: {total_429})", flush=True)
+    cases, total_429, wind_bundle = fetch_currents_and_waves(session, candidates, drop_log)
+    n_nm1 = sum(1 for c in cases if "next-method-1" in (c.get("alt_predictions") or {}))
+    print(f"Final valid cases: {len(cases)} (next-method-1: {n_nm1}, Open-Meteo 429 retries: {total_429})", flush=True)
     if not cases:
         raise RuntimeError("0 valid cases after Open-Meteo current check. Sealing nothing.")
 
@@ -413,7 +468,7 @@ def main():
 
     if args.dry_run:
         print(
-            f"[DRY-RUN OK] round_id={round_id} n_cases={len(cases)} "
+            f"[DRY-RUN OK] round_id={round_id} n_cases={len(cases)} next_method_1={n_nm1} "
             f"sealed_at={iso_z(sealed_at)} t_target_min={t_target_min} t_target_max={t_target_max}"
         )
         return
@@ -423,6 +478,16 @@ def main():
     tmp_path.write_text(json.dumps(round_obj, indent=2) + "\n", encoding="utf-8")
     tmp_path.replace(round_path)
 
+    # Save raw Open-Meteo wind forecast responses in the round's folder (data/rounds/<round_id>/wind_raw.json)
+    round_folder = ROUNDS_DIR / round_id
+    round_folder.mkdir(parents=True, exist_ok=True)
+    wind_bundle["round_id"] = round_id
+    wind_bundle["sealed_at"] = iso_z(sealed_at)
+    wind_raw_path = round_folder / "wind_raw.json"
+    wind_tmp = wind_raw_path.with_suffix(".json.tmp")
+    wind_tmp.write_text(json.dumps(wind_bundle, indent=2) + "\n", encoding="utf-8")
+    wind_tmp.replace(wind_raw_path)
+
     sha = file_sha256(round_path)
     rebuild_index_and_regions(DATA_DIR, now_dt=sealed_at)
 
@@ -431,6 +496,8 @@ def main():
         f"SEALED OK: {rel_path}\n"
         f"  round_id     : {round_id}\n"
         f"  n_cases      : {len(cases)}\n"
+        f"  next_method_1: {n_nm1}\n"
+        f"  wind_raw     : data/rounds/{round_id}/wind_raw.json\n"
         f"  sealed_at    : {iso_z(sealed_at)}\n"
         f"  t_target_min : {t_target_min}\n"
         f"  t_target_max : {t_target_max}\n"

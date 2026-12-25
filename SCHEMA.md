@@ -63,7 +63,7 @@ Schema version: `"last-seen-index/1"`. Lists every sealed round, its verificatio
 | `found_b` | `integer` | count | Never | Buoys found by strategy (b) (120 km expanding square at main drift point, travel paid). |
 | `median_miss_last_seen_km` | `number \| null` | km | `null` when `n_scored == 0` | Median great-circle drift distance from last seen. |
 | `median_miss_app_km` | `number \| null` | km | `null` when `n_scored == 0` | Median great-circle miss of main prediction. |
-| `alt_totals` | `Record<string, {n_scored, found, median_miss_km}>` | count / km | Extra field (`median_miss_km` is `null` when `n_scored == 0`) | Cumulative deduplicated totals for `plain_current` and `part_way_75`. |
+| `alt_totals` | `Record<string, {n_scored, found, median_miss_km}>` | count / km | Extra field (`median_miss_km` is `null` when `n_scored == 0`) | Cumulative deduplicated totals (at most once per buoy per UTC day per predictor) for `plain_current`, `part_way_75`, and `next-method-1`. |
 
 ### Real Example (`data/index.json` from Round 1)
 
@@ -152,7 +152,7 @@ Schema version: `"last-seen-round/1"`. Immutable once sealed and timestamped.
 | `t_target` | `string` | ISO-8601 UTC | Never | Exact `t0 + 24h` forecast target timestamp. |
 | `lat_pred` | `number` | degrees north | Never | Main model (`alpha_c=1.15`, spatial RK2) predicted latitude at `t_target`. |
 | `lon_pred` | `number` | degrees east | Never | Main model predicted longitude at `t_target`. |
-| `alt_predictions` | `AltPredictions` | degrees | Extra field (optional on legacy rounds) | Extra reference predictions computed from the exact same stencil: `{ plain_current: { lat, lon }, part_way_75: { lat, lon } }`. |
+| `alt_predictions` | `AltPredictions` | degrees | Extra field (optional on legacy rounds) | Extra reference predictions computed from the exact same stencil (and Open-Meteo 10 m wind forecast for `next-method-1`, saved raw in `data/rounds/<round_id>/wind_raw.json`): `{ plain_current: { lat, lon }, part_way_75: { lat, lon }, "next-method-1"?: { lat, lon } }`. |
 | `hours_utc` | `string[]` | `YYYY-MM-DDTHH:00` UTC | Never | Hourly timestamps covering `[floor(t0), ceil(t_target)]` (typically 25–26 hours). |
 | `marine_stencil` | `Record<"C"\|"N"\|"S"\|"E"\|"W", StencilPoint>` | `km/h`, `deg` | `"C"` always present; N/S/E/W omitted if null | Each point has `{ lat: number, lon: number, vel_kmh: number[], dir_deg: number[] }`. `dir_deg` is direction current flows **towards** (`0°=N, 90°=E`). Arrays match `hours_utc.length`. |
 | `coastal_stencil_nulls` | `string[]` | — | Never (usually `[]`) | List of missing neighbor tags (`"N"`, `"S"`, `"E"`, `"W"`) that had null currents (indicates proximity to coastline/land). |
@@ -219,7 +219,7 @@ Schema version: `"last-seen-score/1"`. Created and updated per buoy as soon as i
 | `miss_app_km` | `number \| null` | km | `null` unless `status == "scored"` | Great-circle distance from `(lat_pred, lon_pred)` to `(lat_true, lon_true)`. |
 | `found_a` | `boolean \| null` | — | `null` unless `status == "scored"` | `true` if truth is within 2 km of strategy (a) 120 km expanding square at last seen. |
 | `found_b` | `boolean \| null` | — | `null` unless `status == "scored"` | `true` if truth is within 2 km of strategy (b) 120 km expanding square at main drift point **with travel paid** from last seen. |
-| `alt_scores` | `Record<string, { miss_km: number, found: boolean }> \| null` | km / bool | `null` unless `status == "scored"` and round has `alt_predictions` | Same 120 km travel-paid score for `plain_current` and `part_way_75`. |
+| `alt_scores` | `Record<string, { miss_km: number, found: boolean }> \| null` | km / bool | `null` unless `status == "scored"` and round has `alt_predictions` | 120 km travel-paid score for `plain_current` and `part_way_75` (expanding square) and `next-method-1` (`search_path()` / `closest() <= 2 km` from `src/new_method.py`). |
 
 ### Example (`data/scores/<round_id>.json` format, produced by `scripts/score.py` unit test)
 
@@ -285,7 +285,7 @@ Schema version: `"last-seen-regions/1"`. Aggregated from deduplicated scored cas
 | `median_miss_app_km` | `number` | km | Never | Median main-model miss in this basin. |
 | `found_a` | `integer` | count | Never | Hits by strategy (a). |
 | `found_b` | `integer` | count | Never | Hits by strategy (b), travel paid. |
-| `alt_scores` | `Record<string, { scored_cases: integer, median_miss_km: number \| null, found: integer }>` | count / km | Never | Same basin summary for `plain_current` and `part_way_75`. |
+| `alt_scores` | `Record<string, { scored_cases: integer, median_miss_km: number \| null, found: integer }>` | count / km | Never | Same basin summary for `plain_current`, `part_way_75`, and `next-method-1`. |
 
 ### Example (`data/regions.json` — current empty state + scored shape)
 

@@ -29,6 +29,8 @@ OSMC_ENDPOINTS = [
     "https://osmc.noaa.gov/erddap/tabledap/OSMC_30day.csv",
 ]
 OM_MARINE_URL = "https://marine-api.open-meteo.com/v1/marine"
+OM_FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
+ALT_PREDICTOR_NAMES = ("plain_current", "part_way_75", "next-method-1")
 
 MAX_RETRY_WINDOW_S = 20 * 60  # Up to 20 minutes with growing delays for 429 / NOAA errors
 MIN_REGION_DISTINCT_BUOYS = 20
@@ -196,6 +198,63 @@ def fetch_open_meteo_marine_batch(
         delay = min(180.0, delay * 1.6)
 
 
+def fetch_open_meteo_forecast_wind_batch(
+    session: requests.Session,
+    lats: List[float],
+    lons: List[float],
+    start_date: str,
+    end_date: str,
+    max_wait_s: int = MAX_RETRY_WINDOW_S,
+) -> Tuple[List[dict], int]:
+    """
+    Fetch Open-Meteo Forecast API 10m wind (m/s, meteorological FROM) for up to 25 coords.
+    Retries 429/5xx with growing delays up to max_wait_s. Returns (raw_items, n_429_hits).
+    """
+    params = {
+        "latitude": ",".join(f"{x:.4f}" for x in lats),
+        "longitude": ",".join(f"{x:.4f}" for x in lons),
+        "hourly": "wind_speed_10m,wind_direction_10m",
+        "wind_speed_unit": "ms",
+        "start_date": start_date,
+        "end_date": end_date,
+        "timezone": "UTC",
+    }
+
+    started = time.monotonic()
+    delay = 10.0
+    attempt = 0
+    hits_429 = 0
+    last_err = None
+
+    while True:
+        attempt += 1
+        try:
+            r = session.get(OM_FORECAST_URL, params=params, timeout=60)
+            if r.status_code == 429:
+                hits_429 += 1
+                last_err = f"HTTP 429: {r.text[:160]}"
+            elif r.status_code in (500, 502, 503, 504):
+                last_err = f"HTTP {r.status_code}: {r.text[:160]}"
+            else:
+                r.raise_for_status()
+                data = r.json()
+                items = data if isinstance(data, list) else [data]
+                if len(items) != len(lats):
+                    raise RuntimeError(f"Open-Meteo Forecast returned {len(items)} items for {len(lats)} coords")
+                return items, hits_429
+        except requests.RequestException as exc:
+            last_err = str(exc)
+
+        elapsed = time.monotonic() - started
+        if elapsed + delay > max_wait_s:
+            raise RuntimeError(
+                f"Open-Meteo Forecast failed after {elapsed:.0f}s ({attempt} attempts, {hits_429} x 429): {last_err}"
+            )
+        print(f"  [Open-Meteo Wind retry #{attempt}] waiting {delay:.0f}s ({last_err})", flush=True)
+        time.sleep(delay)
+        delay = min(180.0, delay * 1.6)
+
+
 def _load_existing_metadata(index_path: Path) -> Tuple[Dict[str, Optional[str]], Dict[str, List[dict]]]:
     if not index_path.exists():
         return {}, {}
@@ -244,6 +303,7 @@ def rebuild_index_and_regions(
     loaded_rounds.sort(key=lambda x: x[0])
 
     dedup_scored: Dict[Tuple[str, str], dict] = {}
+    dedup_alt: Dict[str, Dict[Tuple[str, str], dict]] = {name: {} for name in ALT_PREDICTOR_NAMES}
 
     for sealed_at, rf, rdata in loaded_rounds:
         rid = rdata["round_id"]
@@ -274,8 +334,8 @@ def rebuild_index_and_regions(
             if st == "scored":
                 n_scored += 1
                 dedup_key = (c["platform_code"], utc_day)
+                basin = c.get("basin") or classify_basin(c["lat0"], c["lon0"])
                 if dedup_key not in dedup_scored:
-                    basin = c.get("basin") or classify_basin(c["lat0"], c["lon0"])
                     dedup_scored[dedup_key] = {
                         "platform_code": c["platform_code"],
                         "utc_day": utc_day,
@@ -286,6 +346,16 @@ def rebuild_index_and_regions(
                         "found_b": bool(sc["found_b"]),
                         "alt_scores": sc.get("alt_scores"),
                     }
+                sc_alts = sc.get("alt_scores") or {}
+                for alt_name in ALT_PREDICTOR_NAMES:
+                    if alt_name in sc_alts and dedup_key not in dedup_alt[alt_name]:
+                        dedup_alt[alt_name][dedup_key] = {
+                            "platform_code": c["platform_code"],
+                            "utc_day": utc_day,
+                            "basin": basin,
+                            "miss_km": sc_alts[alt_name]["miss_km"],
+                            "found": bool(sc_alts[alt_name]["found"]),
+                        }
             elif st == "no_fix":
                 n_no_fix += 1
             else:
@@ -332,8 +402,8 @@ def rebuild_index_and_regions(
         med_app = None
 
     alt_totals = {}
-    for alt_name in ("plain_current", "part_way_75"):
-        sub = [x["alt_scores"][alt_name] for x in scored_list if x.get("alt_scores") and alt_name in x["alt_scores"]]
+    for alt_name in ALT_PREDICTOR_NAMES:
+        sub = list(dedup_alt[alt_name].values())
         if sub:
             alt_totals[alt_name] = {
                 "n_scored": len(sub),
@@ -362,13 +432,20 @@ def rebuild_index_and_regions(
     for x in scored_list:
         by_basin[x["basin"]].append(x)
 
+    alt_by_basin: Dict[str, Dict[str, List[dict]]] = {
+        alt_name: defaultdict(list) for alt_name in ALT_PREDICTOR_NAMES
+    }
+    for alt_name in ALT_PREDICTOR_NAMES:
+        for a in dedup_alt[alt_name].values():
+            alt_by_basin[alt_name][a["basin"]].append(a)
+
     regions_list = []
     for bname in sorted(by_basin.keys()):
         sub = by_basin[bname]
         distinct_buoys = len({x["platform_code"] for x in sub})
         reg_alts = {}
-        for alt_name in ("plain_current", "part_way_75"):
-            asub = [x["alt_scores"][alt_name] for x in sub if x.get("alt_scores") and alt_name in x["alt_scores"]]
+        for alt_name in ALT_PREDICTOR_NAMES:
+            asub = alt_by_basin[alt_name].get(bname, [])
             if asub:
                 reg_alts[alt_name] = {
                     "scored_cases": len(asub),
