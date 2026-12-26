@@ -4,6 +4,12 @@ Public, cryptographically timestamped forward 24-hour drift predictions for real
 
 Every sealed round is timestamped **before** any target buoy finishes its 24-hour drift (`t_target >= sealed_at + 18h`). Git commit dates can be backdated and are never relied on as proof of time.
 
+## What has come out so far
+
+**The first round, `2026-12-24T19-47Z`, is fully scored: 105 of 105 buoys (26 December 2026).** With the same 120 km of fuel, travel paid, the search from the app's prediction found 48 and the search from the last seen point 32. The median miss is 15.7 km for the app and 19.5 km for the last seen point. Data: [data/scores/2026-12-24T19-47Z.json](data/scores/2026-12-24T19-47Z.json). For the state of the later rounds see [data/index.json](data/index.json).
+
+**A check that failed.** On 25 December 2026 the same model ran on 68 buoys that had never been used before, on 8 days of 2026. This was no sealed round: the days were already past. With travel paid, **the app found 16 and the last seen point 18** (95% range of the difference: -11.45 to 20.01 points). Without the cost of the trip it is 22 against 18 (-3.33 to 18.52). Both ranges include zero, and the result file marks the main claim as failed. The [plan](research/new_days/PREREG.md) was written before the data was downloaded. It asked for the result whatever it says, but set no pass mark for this comparison; the mark comes from the test script. 68 buoys are a small sample. The 2022 test in [last-seen](https://github.com/spectre-codes/last-seen) is much larger: 23,338 drifts. Data: [research/new_days/results.json](https://github.com/spectre-codes/last-seen-sealed/blob/main/research/new_days/results.json), under `strictly_new_buoys`. The same file also counts 264 buoys, but most of them had been used before, so that count is no new evidence.
+
 ## How anyone can verify a sealed round
 
 Check `data/index.json` for a round's `sha256`, `proofs`, and `attestation_url`.
@@ -27,7 +33,7 @@ Locally sealed rounds carry two independent, account-free cryptographic proofs s
 
 2. **Verify the OpenTimestamps proof (`.ots`, anchored to the Bitcoin blockchain):**
    ```bash
-   # Upgrade once Bitcoin confirmation has landed (~1-2 hours after stamping):
+   # Only for a new round, ~1-2 hours after stamping. The first three rounds are already confirmed:
    ots upgrade data/rounds/2026-12-24T19-47Z.json.ots
 
    # Inspect the committed SHA-256 hash and calendar attestations:
@@ -94,7 +100,8 @@ Another team can propose an alternative drift or search predictor by Pull Reques
 ## Data credits & limits
 
 - Buoy positions: NOAA OSMC drifting buoys (`DRIFTING BUOYS (GENERIC)`).
-- Marine currents & waves: Open-Meteo Marine API (CC BY 4.0, MeteoFrance SMOC).
+- Marine currents (MeteoFrance SMOC) and waves: [Open-Meteo Marine API](https://open-meteo.com/en/docs/marine-weather-api) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Open-Meteo's own words for these sources: "MeteoFrance MFWAM waves, SMOC currents and tides, and sea surface temperature: generated using E.U. Copernicus Marine Service Information (https://doi.org/10.48670/moi-00017, https://doi.org/10.48670/moi-00016)".
+- Wind forecasts for `next-method-1`: Open-Meteo Forecast API (CC BY 4.0).
 - Tested on drifting buoys, not boats. Sealed rounds use live forecast currents rather than past currents and may perform worse than the 173-buoy historical test.
 
 ## License

@@ -21,6 +21,13 @@ CSV_PATH = VAL_DIR / "last_seen_test_buoys.csv"
 
 
 def main():
+    if not VAL_DIR.is_dir():
+        print(
+            f"SKIPPED: no folder {VAL_DIR}. The 173 buoys are not part of this repository. To run this test, put "
+            "real_buoy_dataset_2026.json and last_seen_test_buoys.csv there. Both are in the last-seen repository "
+            "(https://github.com/spectre-codes/last-seen), in data/."
+        )
+        return
     assert DATASET_PATH.exists(), f"Missing {DATASET_PATH}"
     assert CSV_PATH.exists(), f"Missing {CSV_PATH}"
 
