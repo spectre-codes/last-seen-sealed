@@ -1,6 +1,6 @@
 {
   "schema": "last-seen-index/1",
-  "updated_at": "2026-12-26T12:47:30Z",
+  "updated_at": "2026-12-26T19:43:23Z",
   "rounds": [
     {
       "round_id": "2026-12-24T19-47Z",
@@ -42,12 +42,12 @@
       "t_target_min": "2026-12-26T14:00:00Z",
       "t_target_max": "2026-12-26T16:00:00Z",
       "n_cases": 92,
-      "n_scored": 0,
-      "n_pending": 92,
+      "n_scored": 91,
+      "n_pending": 1,
       "n_no_fix": 0,
-      "status": "open",
+      "status": "partial",
       "seal_path": "data/rounds/2026-12-25T17-17Z.json",
-      "score_path": null,
+      "score_path": "data/scores/2026-12-25T17-17Z.json",
       "sha256": "bd69c7e4770b36bb5d5c6919301e61f2dc84d05eef3c88420f95b7190028d3b2",
       "attestation_url": null,
       "proofs": [
@@ -76,12 +76,12 @@
       "t_target_min": "2026-12-26T15:00:00Z",
       "t_target_max": "2026-12-26T17:04:00Z",
       "n_cases": 105,
-      "n_scored": 0,
-      "n_pending": 105,
+      "n_scored": 57,
+      "n_pending": 48,
       "n_no_fix": 0,
-      "status": "open",
+      "status": "partial",
       "seal_path": "data/rounds/2026-12-25T18-56Z.json",
-      "score_path": null,
+      "score_path": "data/scores/2026-12-25T18-56Z.json",
       "sha256": "0bc0a68d861630c7e83198507a04960487d67a653ec893e8558191d01cc0d479",
       "attestation_url": null,
       "proofs": [
@@ -106,26 +106,26 @@
     }
   ],
   "totals": {
-    "n_scored": 105,
-    "found_a": 32,
-    "found_b": 48,
-    "median_miss_last_seen_km": 19.5,
-    "median_miss_app_km": 15.68,
+    "n_scored": 210,
+    "found_a": 65,
+    "found_b": 85,
+    "median_miss_last_seen_km": 21.07,
+    "median_miss_app_km": 16.08,
     "alt_totals": {
       "plain_current": {
-        "n_scored": 105,
-        "found": 50,
-        "median_miss_km": 13.54
+        "n_scored": 210,
+        "found": 92,
+        "median_miss_km": 14.04
       },
       "part_way_75": {
-        "n_scored": 105,
-        "found": 51,
-        "median_miss_km": 11.97
+        "n_scored": 210,
+        "found": 100,
+        "median_miss_km": 12.52
       },
       "next-method-1": {
-        "n_scored": 0,
-        "found": 0,
-        "median_miss_km": null
+        "n_scored": 57,
+        "found": 24,
+        "median_miss_km": 15.93
       }
     }
   }
