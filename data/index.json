@@ -1,6 +1,6 @@
 {
   "schema": "last-seen-index/1",
-  "updated_at": "2026-12-26T07:41:31Z",
+  "updated_at": "2026-12-26T09:47:30Z",
   "rounds": [
     {
       "round_id": "2026-12-24T19-47Z",
@@ -8,10 +8,10 @@
       "t_target_min": "2026-12-25T15:00:00Z",
       "t_target_max": "2026-12-25T17:30:00Z",
       "n_cases": 105,
-      "n_scored": 1,
-      "n_pending": 104,
+      "n_scored": 105,
+      "n_pending": 0,
       "n_no_fix": 0,
-      "status": "partial",
+      "status": "scored",
       "seal_path": "data/rounds/2026-12-24T19-47Z.json",
       "score_path": "data/scores/2026-12-24T19-47Z.json",
       "sha256": "8bb436fd12baa129d775371db85a60e1ab298bbff743f7606544c8d080be76d4",
@@ -106,21 +106,21 @@
     }
   ],
   "totals": {
-    "n_scored": 1,
-    "found_a": 0,
-    "found_b": 0,
-    "median_miss_last_seen_km": 35.24,
-    "median_miss_app_km": 37.44,
+    "n_scored": 105,
+    "found_a": 32,
+    "found_b": 48,
+    "median_miss_last_seen_km": 19.5,
+    "median_miss_app_km": 15.68,
     "alt_totals": {
       "plain_current": {
-        "n_scored": 1,
-        "found": 0,
-        "median_miss_km": 32.15
+        "n_scored": 105,
+        "found": 50,
+        "median_miss_km": 13.54
       },
       "part_way_75": {
-        "n_scored": 1,
-        "found": 0,
-        "median_miss_km": 26.83
+        "n_scored": 105,
+        "found": 51,
+        "median_miss_km": 11.97
       },
       "next-method-1": {
         "n_scored": 0,
