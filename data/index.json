@@ -1,6 +1,6 @@
 {
   "schema": "last-seen-index/1",
-  "updated_at": "2026-12-27T18:14:56Z",
+  "updated_at": "2026-12-27T21:31:01Z",
   "rounds": [
     {
       "round_id": "2026-12-24T19-47Z",
@@ -133,6 +133,21 @@
       "score_path": null,
       "sha256": "a7a0b4cddb749547f7558be6f85c3ccef18b2d736e6ad1cbb503d97d7f44fc88",
       "attestation_url": "https://github.com/spectre-codes/last-seen-sealed/attestations/87435913"
+    },
+    {
+      "round_id": "2026-12-27T21-30Z",
+      "sealed_at": "2026-12-27T21:30:59Z",
+      "t_target_min": "2026-12-28T18:00:00Z",
+      "t_target_max": "2026-12-28T20:00:00Z",
+      "n_cases": 89,
+      "n_scored": 0,
+      "n_pending": 89,
+      "n_no_fix": 0,
+      "status": "open",
+      "seal_path": "data/rounds/2026-12-27T21-30Z.json",
+      "score_path": null,
+      "sha256": "c3244d65b6380a979f89540e397af45a6bd2405f2a99fcb0dd6a2082322ee4e0",
+      "attestation_url": "https://github.com/spectre-codes/last-seen-sealed/attestations/87579219"
     }
   ],
   "totals": {
