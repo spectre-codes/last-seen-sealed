@@ -1,6 +1,6 @@
 {
   "schema": "last-seen-index/1",
-  "updated_at": "2026-12-26T20:58:39Z",
+  "updated_at": "2026-12-27T01:01:56Z",
   "rounds": [
     {
       "round_id": "2026-12-24T19-47Z",
@@ -76,8 +76,8 @@
       "t_target_min": "2026-12-26T15:00:00Z",
       "t_target_max": "2026-12-26T17:04:00Z",
       "n_cases": 105,
-      "n_scored": 57,
-      "n_pending": 48,
+      "n_scored": 103,
+      "n_pending": 2,
       "n_no_fix": 0,
       "status": "partial",
       "seal_path": "data/rounds/2026-12-25T18-56Z.json",
@@ -138,9 +138,9 @@
         "median_miss_km": 12.52
       },
       "next-method-1": {
-        "n_scored": 57,
-        "found": 24,
-        "median_miss_km": 15.93
+        "n_scored": 103,
+        "found": 45,
+        "median_miss_km": 13.53
       }
     }
   }

@@ -1,6 +1,6 @@
 {
   "schema": "last-seen-regions/1",
-  "updated_at": "2026-12-26T20:58:39Z",
+  "updated_at": "2026-12-27T01:01:56Z",
   "min_distinct_buoys": 20,
   "regions": [
     {
@@ -24,9 +24,9 @@
           "found": 12
         },
         "next-method-1": {
-          "scored_cases": 15,
+          "scored_cases": 17,
           "median_miss_km": 16.17,
-          "found": 7
+          "found": 8
         }
       }
     },
@@ -51,9 +51,9 @@
           "found": 2
         },
         "next-method-1": {
-          "scored_cases": 0,
-          "median_miss_km": null,
-          "found": 0
+          "scored_cases": 4,
+          "median_miss_km": 16.61,
+          "found": 2
         }
       }
     },
@@ -78,9 +78,9 @@
           "found": 6
         },
         "next-method-1": {
-          "scored_cases": 2,
-          "median_miss_km": 18.84,
-          "found": 1
+          "scored_cases": 8,
+          "median_miss_km": 20.28,
+          "found": 3
         }
       }
     },
@@ -105,9 +105,9 @@
           "found": 65
         },
         "next-method-1": {
-          "scored_cases": 31,
-          "median_miss_km": 16.01,
-          "found": 12
+          "scored_cases": 64,
+          "median_miss_km": 13.31,
+          "found": 27
         }
       }
     },
@@ -132,9 +132,9 @@
           "found": 15
         },
         "next-method-1": {
-          "scored_cases": 9,
-          "median_miss_km": 11.37,
-          "found": 4
+          "scored_cases": 10,
+          "median_miss_km": 11.03,
+          "found": 5
         }
       }
     }
