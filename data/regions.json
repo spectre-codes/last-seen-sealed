@@ -1,140 +1,140 @@
 {
   "schema": "last-seen-regions/1",
-  "updated_at": "2026-12-27T21:31:01Z",
+  "updated_at": "2026-12-27T22:40:20Z",
   "min_distinct_buoys": 20,
   "regions": [
     {
       "basin": "Indian Ocean",
       "status": "not enough data",
-      "scored_cases": 34,
+      "scored_cases": 50,
       "distinct_buoys": 18,
-      "median_miss_last_seen_km": 27.48,
-      "median_miss_app_km": 15.8,
-      "found_a": 6,
-      "found_b": 12,
+      "median_miss_last_seen_km": 29.25,
+      "median_miss_app_km": 16.65,
+      "found_a": 7,
+      "found_b": 15,
       "alt_scores": {
         "plain_current": {
-          "scored_cases": 34,
-          "median_miss_km": 16.49,
-          "found": 13
+          "scored_cases": 50,
+          "median_miss_km": 15.88,
+          "found": 17
         },
         "part_way_75": {
-          "scored_cases": 34,
+          "scored_cases": 50,
           "median_miss_km": 15.14,
-          "found": 12
+          "found": 17
         },
         "next-method-1": {
-          "scored_cases": 17,
-          "median_miss_km": 16.17,
-          "found": 8
+          "scored_cases": 33,
+          "median_miss_km": 15.93,
+          "found": 15
         }
       }
     },
     {
       "basin": "Mediterranean",
       "status": "not enough data",
-      "scored_cases": 8,
+      "scored_cases": 12,
       "distinct_buoys": 4,
       "median_miss_last_seen_km": 9.29,
-      "median_miss_app_km": 19.24,
-      "found_a": 5,
-      "found_b": 1,
+      "median_miss_app_km": 21.14,
+      "found_a": 8,
+      "found_b": 2,
       "alt_scores": {
         "plain_current": {
-          "scored_cases": 8,
-          "median_miss_km": 17.88,
-          "found": 2
+          "scored_cases": 12,
+          "median_miss_km": 18.99,
+          "found": 3
         },
         "part_way_75": {
-          "scored_cases": 8,
+          "scored_cases": 12,
           "median_miss_km": 17.54,
-          "found": 2
+          "found": 3
         },
         "next-method-1": {
-          "scored_cases": 4,
-          "median_miss_km": 16.61,
-          "found": 2
+          "scored_cases": 8,
+          "median_miss_km": 15.37,
+          "found": 3
         }
       }
     },
     {
       "basin": "North Atlantic",
       "status": "not enough data",
-      "scored_cases": 19,
+      "scored_cases": 28,
       "distinct_buoys": 10,
-      "median_miss_last_seen_km": 30.57,
-      "median_miss_app_km": 19.15,
-      "found_a": 7,
-      "found_b": 5,
+      "median_miss_last_seen_km": 29.0,
+      "median_miss_app_km": 15.3,
+      "found_a": 8,
+      "found_b": 9,
       "alt_scores": {
         "plain_current": {
-          "scored_cases": 19,
-          "median_miss_km": 20.8,
-          "found": 5
+          "scored_cases": 28,
+          "median_miss_km": 15.03,
+          "found": 9
         },
         "part_way_75": {
-          "scored_cases": 19,
-          "median_miss_km": 20.43,
-          "found": 6
+          "scored_cases": 28,
+          "median_miss_km": 15.93,
+          "found": 10
         },
         "next-method-1": {
-          "scored_cases": 8,
-          "median_miss_km": 20.28,
-          "found": 3
+          "scored_cases": 17,
+          "median_miss_km": 13.87,
+          "found": 7
         }
       }
     },
     {
       "basin": "North Pacific",
       "status": "ok",
-      "scored_cases": 129,
+      "scored_cases": 194,
       "distinct_buoys": 65,
-      "median_miss_last_seen_km": 21.28,
-      "median_miss_app_km": 16.55,
-      "found_a": 32,
-      "found_b": 55,
+      "median_miss_last_seen_km": 19.48,
+      "median_miss_app_km": 16.2,
+      "found_a": 54,
+      "found_b": 81,
       "alt_scores": {
         "plain_current": {
-          "scored_cases": 129,
-          "median_miss_km": 14.04,
-          "found": 59
+          "scored_cases": 194,
+          "median_miss_km": 13.48,
+          "found": 90
         },
         "part_way_75": {
-          "scored_cases": 129,
-          "median_miss_km": 12.51,
-          "found": 65
+          "scored_cases": 194,
+          "median_miss_km": 11.54,
+          "found": 103
         },
         "next-method-1": {
-          "scored_cases": 64,
-          "median_miss_km": 13.31,
-          "found": 27
+          "scored_cases": 129,
+          "median_miss_km": 12.18,
+          "found": 57
         }
       }
     },
     {
       "basin": "South Pacific",
       "status": "not enough data",
-      "scored_cases": 20,
+      "scored_cases": 30,
       "distinct_buoys": 10,
       "median_miss_last_seen_km": 8.77,
       "median_miss_app_km": 11.76,
-      "found_a": 15,
-      "found_b": 12,
+      "found_a": 21,
+      "found_b": 17,
       "alt_scores": {
         "plain_current": {
-          "scored_cases": 20,
-          "median_miss_km": 9.81,
-          "found": 13
+          "scored_cases": 30,
+          "median_miss_km": 10.23,
+          "found": 19
         },
         "part_way_75": {
-          "scored_cases": 20,
+          "scored_cases": 30,
           "median_miss_km": 9.16,
-          "found": 15
+          "found": 21
         },
         "next-method-1": {
-          "scored_cases": 10,
-          "median_miss_km": 11.03,
-          "found": 5
+          "scored_cases": 20,
+          "median_miss_km": 10.89,
+          "found": 11
         }
       }
     }
