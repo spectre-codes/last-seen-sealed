@@ -1,7 +1,7 @@
 {
   "schema": "last-seen-score/1",
   "round_id": "2026-12-25T17-17Z",
-  "scored_at": "2026-12-26T19:43:23Z",
+  "scored_at": "2026-12-28T20:20:30Z",
   "cases": [
     {
       "case_id": "2026-12-25T17-17Z:1301805",
@@ -45,7 +45,7 @@
     },
     {
       "case_id": "2026-12-25T17-17Z:1301809",
-      "status": "pending",
+      "status": "no_fix",
       "lat_true": null,
       "lon_true": null,
       "miss_last_seen_km": null,

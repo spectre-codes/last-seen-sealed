@@ -1,6 +1,6 @@
 {
   "schema": "last-seen-index/1",
-  "updated_at": "2026-12-28T14:30:48Z",
+  "updated_at": "2026-12-28T20:20:30Z",
   "rounds": [
     {
       "round_id": "2026-12-24T19-47Z",
@@ -43,9 +43,9 @@
       "t_target_max": "2026-12-26T16:00:00Z",
       "n_cases": 92,
       "n_scored": 91,
-      "n_pending": 1,
-      "n_no_fix": 0,
-      "status": "partial",
+      "n_pending": 0,
+      "n_no_fix": 1,
+      "status": "scored",
       "seal_path": "data/rounds/2026-12-25T17-17Z.json",
       "score_path": "data/scores/2026-12-25T17-17Z.json",
       "sha256": "bd69c7e4770b36bb5d5c6919301e61f2dc84d05eef3c88420f95b7190028d3b2",
@@ -77,9 +77,9 @@
       "t_target_max": "2026-12-26T17:04:00Z",
       "n_cases": 105,
       "n_scored": 103,
-      "n_pending": 2,
-      "n_no_fix": 0,
-      "status": "partial",
+      "n_pending": 0,
+      "n_no_fix": 2,
+      "status": "scored",
       "seal_path": "data/rounds/2026-12-25T18-56Z.json",
       "score_path": "data/scores/2026-12-25T18-56Z.json",
       "sha256": "0bc0a68d861630c7e83198507a04960487d67a653ec893e8558191d01cc0d479",
@@ -125,12 +125,12 @@
       "t_target_min": "2026-12-28T07:30:00Z",
       "t_target_max": "2026-12-28T10:00:00Z",
       "n_cases": 103,
-      "n_scored": 0,
-      "n_pending": 103,
+      "n_scored": 103,
+      "n_pending": 0,
       "n_no_fix": 0,
-      "status": "open",
+      "status": "scored",
       "seal_path": "data/rounds/2026-12-27T11-53Z.json",
-      "score_path": null,
+      "score_path": "data/scores/2026-12-27T11-53Z.json",
       "sha256": "a7a0b4cddb749547f7558be6f85c3ccef18b2d736e6ad1cbb503d97d7f44fc88",
       "attestation_url": "https://github.com/spectre-codes/last-seen-sealed/attestations/87435913"
     },
@@ -166,26 +166,26 @@
     }
   ],
   "totals": {
-    "n_scored": 314,
-    "found_a": 98,
-    "found_b": 124,
-    "median_miss_last_seen_km": 19.55,
-    "median_miss_app_km": 15.71,
+    "n_scored": 417,
+    "found_a": 130,
+    "found_b": 159,
+    "median_miss_last_seen_km": 19.57,
+    "median_miss_app_km": 15.95,
     "alt_totals": {
       "plain_current": {
-        "n_scored": 314,
-        "found": 138,
-        "median_miss_km": 13.8
+        "n_scored": 417,
+        "found": 176,
+        "median_miss_km": 14.03
       },
       "part_way_75": {
-        "n_scored": 314,
-        "found": 154,
-        "median_miss_km": 11.84
+        "n_scored": 417,
+        "found": 199,
+        "median_miss_km": 12.3
       },
       "next-method-1": {
-        "n_scored": 207,
-        "found": 93,
-        "median_miss_km": 12.68
+        "n_scored": 310,
+        "found": 142,
+        "median_miss_km": 13.0
       }
     }
   }
