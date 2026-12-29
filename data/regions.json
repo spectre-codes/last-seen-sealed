@@ -1,6 +1,6 @@
 {
   "schema": "last-seen-regions/1",
-  "updated_at": "2026-12-29T01:09:22Z",
+  "updated_at": "2026-12-29T04:00:20Z",
   "min_distinct_buoys": 20,
   "regions": [
     {
@@ -60,26 +60,26 @@
     {
       "basin": "North Atlantic",
       "status": "not enough data",
-      "scored_cases": 36,
+      "scored_cases": 37,
       "distinct_buoys": 10,
-      "median_miss_last_seen_km": 27.5,
-      "median_miss_app_km": 15.3,
+      "median_miss_last_seen_km": 27.43,
+      "median_miss_app_km": 14.87,
       "found_a": 9,
       "found_b": 12,
       "alt_scores": {
         "plain_current": {
-          "scored_cases": 36,
-          "median_miss_km": 15.03,
+          "scored_cases": 37,
+          "median_miss_km": 14.61,
           "found": 11
         },
         "part_way_75": {
-          "scored_cases": 36,
-          "median_miss_km": 16.73,
+          "scored_cases": 37,
+          "median_miss_km": 16.46,
           "found": 12
         },
         "next-method-1": {
-          "scored_cases": 25,
-          "median_miss_km": 12.65,
+          "scored_cases": 26,
+          "median_miss_km": 13.26,
           "found": 12
         }
       }
