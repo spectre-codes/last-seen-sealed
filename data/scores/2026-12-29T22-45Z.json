@@ -1,7 +1,7 @@
 {
   "schema": "last-seen-score/1",
   "round_id": "2026-12-29T22-45Z",
-  "scored_at": "2026-12-31T00:03:27Z",
+  "scored_at": "2026-12-31T07:23:28Z",
   "cases": [
     {
       "case_id": "2026-12-29T22-45Z:1301805",
@@ -1517,14 +1517,27 @@
     },
     {
       "case_id": "2026-12-29T22-45Z:7810263",
-      "status": "pending",
-      "lat_true": null,
-      "lon_true": null,
-      "miss_last_seen_km": null,
-      "miss_app_km": null,
-      "found_a": null,
-      "found_b": null,
-      "alt_scores": null
+      "status": "scored",
+      "lat_true": 39.8038,
+      "lon_true": -26.7917,
+      "miss_last_seen_km": 12.8,
+      "miss_app_km": 12.83,
+      "found_a": true,
+      "found_b": true,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 11.98,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 11.53,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 13.43,
+          "found": false
+        }
+      }
     },
     {
       "case_id": "2026-12-29T22-45Z:7810443",
@@ -1672,14 +1685,27 @@
     },
     {
       "case_id": "2026-12-29T22-45Z:7810739",
-      "status": "pending",
-      "lat_true": null,
-      "lon_true": null,
-      "miss_last_seen_km": null,
-      "miss_app_km": null,
-      "found_a": null,
-      "found_b": null,
-      "alt_scores": null
+      "status": "scored",
+      "lat_true": 51.33469,
+      "lon_true": -141.5119,
+      "miss_last_seen_km": 8.57,
+      "miss_app_km": 18.35,
+      "found_a": true,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 15.77,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 13.34,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 14.53,
+          "found": false
+        }
+      }
     },
     {
       "case_id": "2026-12-29T22-45Z:7810740",

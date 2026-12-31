@@ -1,6 +1,6 @@
 {
   "schema": "last-seen-index/1",
-  "updated_at": "2026-12-31T00:03:27Z",
+  "updated_at": "2026-12-31T07:23:28Z",
   "rounds": [
     {
       "round_id": "2026-12-24T19-47Z",
@@ -200,10 +200,10 @@
       "t_target_min": "2026-12-30T19:00:00Z",
       "t_target_max": "2026-12-30T21:04:00Z",
       "n_cases": 102,
-      "n_scored": 100,
-      "n_pending": 2,
+      "n_scored": 102,
+      "n_pending": 0,
       "n_no_fix": 0,
-      "status": "partial",
+      "status": "scored",
       "seal_path": "data/rounds/2026-12-29T22-45Z.json",
       "score_path": "data/scores/2026-12-29T22-45Z.json",
       "sha256": "79a62de7b96a09de735795f3f5859a02fc3b29d7cfb088e61b3923b19a4a9ffd",
