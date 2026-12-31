@@ -1,32 +1,32 @@
 {
   "schema": "last-seen-regions/1",
-  "updated_at": "2026-12-30T22:50:01Z",
+  "updated_at": "2026-12-31T00:03:27Z",
   "min_distinct_buoys": 20,
   "regions": [
     {
       "basin": "Indian Ocean",
       "status": "not enough data",
-      "scored_cases": 84,
+      "scored_cases": 98,
       "distinct_buoys": 18,
-      "median_miss_last_seen_km": 29.56,
-      "median_miss_app_km": 18.58,
+      "median_miss_last_seen_km": 29.0,
+      "median_miss_app_km": 18.16,
       "found_a": 11,
-      "found_b": 22,
+      "found_b": 29,
       "alt_scores": {
         "plain_current": {
-          "scored_cases": 84,
-          "median_miss_km": 17.2,
-          "found": 25
+          "scored_cases": 98,
+          "median_miss_km": 16.91,
+          "found": 31
         },
         "part_way_75": {
-          "scored_cases": 84,
+          "scored_cases": 98,
           "median_miss_km": 15.97,
-          "found": 27
+          "found": 32
         },
         "next-method-1": {
-          "scored_cases": 67,
-          "median_miss_km": 15.93,
-          "found": 30
+          "scored_cases": 81,
+          "median_miss_km": 15.47,
+          "found": 36
         }
       }
     },
