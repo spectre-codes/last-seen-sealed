@@ -1,32 +1,32 @@
 {
   "schema": "last-seen-regions/1",
-  "updated_at": "2027-01-01T22:48:35Z",
+  "updated_at": "2027-01-02T00:12:23Z",
   "min_distinct_buoys": 20,
   "regions": [
     {
       "basin": "Indian Ocean",
       "status": "not enough data",
-      "scored_cases": 117,
+      "scored_cases": 131,
       "distinct_buoys": 18,
       "median_miss_last_seen_km": 28.32,
-      "median_miss_app_km": 19.01,
-      "found_a": 14,
-      "found_b": 36,
+      "median_miss_app_km": 18.93,
+      "found_a": 17,
+      "found_b": 41,
       "alt_scores": {
         "plain_current": {
-          "scored_cases": 117,
+          "scored_cases": 131,
           "median_miss_km": 17.35,
-          "found": 37
-        },
-        "part_way_75": {
-          "scored_cases": 117,
-          "median_miss_km": 16.18,
           "found": 40
         },
-        "next-method-1": {
-          "scored_cases": 100,
-          "median_miss_km": 16.05,
+        "part_way_75": {
+          "scored_cases": 131,
+          "median_miss_km": 17.34,
           "found": 43
+        },
+        "next-method-1": {
+          "scored_cases": 114,
+          "median_miss_km": 16.91,
+          "found": 46
         }
       }
     },
@@ -87,27 +87,27 @@
     {
       "basin": "North Pacific",
       "status": "ok",
-      "scored_cases": 518,
+      "scored_cases": 519,
       "distinct_buoys": 65,
       "median_miss_last_seen_km": 19.14,
       "median_miss_app_km": 16.88,
-      "found_a": 160,
-      "found_b": 198,
+      "found_a": 161,
+      "found_b": 199,
       "alt_scores": {
         "plain_current": {
-          "scored_cases": 518,
-          "median_miss_km": 14.13,
-          "found": 222
+          "scored_cases": 519,
+          "median_miss_km": 14.16,
+          "found": 223
         },
         "part_way_75": {
-          "scored_cases": 518,
+          "scored_cases": 519,
           "median_miss_km": 11.84,
-          "found": 264
+          "found": 265
         },
         "next-method-1": {
-          "scored_cases": 453,
+          "scored_cases": 454,
           "median_miss_km": 13.09,
-          "found": 198
+          "found": 199
         }
       }
     },

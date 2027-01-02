@@ -1,6 +1,6 @@
 {
   "schema": "last-seen-index/1",
-  "updated_at": "2027-01-01T22:48:35Z",
+  "updated_at": "2027-01-02T00:12:23Z",
   "rounds": [
     {
       "round_id": "2026-12-24T19-47Z",
@@ -260,12 +260,12 @@
       "t_target_min": "2027-01-01T18:30:00Z",
       "t_target_max": "2027-01-01T21:04:00Z",
       "n_cases": 104,
-      "n_scored": 0,
-      "n_pending": 104,
+      "n_scored": 102,
+      "n_pending": 2,
       "n_no_fix": 0,
-      "status": "open",
+      "status": "partial",
       "seal_path": "data/rounds/2026-12-31T22-42Z.json",
-      "score_path": null,
+      "score_path": "data/scores/2026-12-31T22-42Z.json",
       "sha256": "cf771fc0685a699e15074bcb12604c278ead82cadca4d8c8e8785574e48be634",
       "attestation_url": "https://github.com/spectre-codes/last-seen-sealed/attestations/89576797"
     },
@@ -301,26 +301,26 @@
     }
   ],
   "totals": {
-    "n_scored": 819,
-    "found_a": 271,
-    "found_b": 313,
+    "n_scored": 834,
+    "found_a": 275,
+    "found_b": 319,
     "median_miss_last_seen_km": 19.14,
-    "median_miss_app_km": 16.55,
+    "median_miss_app_km": 16.48,
     "alt_totals": {
       "plain_current": {
-        "n_scored": 819,
-        "found": 347,
-        "median_miss_km": 14.14
+        "n_scored": 834,
+        "found": 351,
+        "median_miss_km": 14.21
       },
       "part_way_75": {
-        "n_scored": 819,
-        "found": 400,
-        "median_miss_km": 12.38
+        "n_scored": 834,
+        "found": 404,
+        "median_miss_km": 12.45
       },
       "next-method-1": {
-        "n_scored": 712,
-        "found": 318,
-        "median_miss_km": 13.37
+        "n_scored": 727,
+        "found": 322,
+        "median_miss_km": 13.44
       }
     }
   }
