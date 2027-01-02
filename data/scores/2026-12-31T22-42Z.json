@@ -1,7 +1,7 @@
 {
   "schema": "last-seen-score/1",
   "round_id": "2026-12-31T22-42Z",
-  "scored_at": "2027-01-02T00:12:23Z",
+  "scored_at": "2027-01-02T07:09:54Z",
   "cases": [
     {
       "case_id": "2026-12-31T22-42Z:1301805",
@@ -1109,14 +1109,27 @@
     },
     {
       "case_id": "2026-12-31T22-42Z:6501714",
-      "status": "pending",
-      "lat_true": null,
-      "lon_true": null,
-      "miss_last_seen_km": null,
-      "miss_app_km": null,
-      "found_a": null,
-      "found_b": null,
-      "alt_scores": null
+      "status": "scored",
+      "lat_true": 32.007,
+      "lon_true": 128.2566,
+      "miss_last_seen_km": 3.78,
+      "miss_app_km": 21.36,
+      "found_a": true,
+      "found_b": true,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 18.39,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 15.2,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 21.42,
+          "found": false
+        }
+      }
     },
     {
       "case_id": "2026-12-31T22-42Z:6501715",

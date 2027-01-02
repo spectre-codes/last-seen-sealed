@@ -1,6 +1,6 @@
 {
   "schema": "last-seen-index/1",
-  "updated_at": "2027-01-02T00:12:23Z",
+  "updated_at": "2027-01-02T07:09:54Z",
   "rounds": [
     {
       "round_id": "2026-12-24T19-47Z",
@@ -260,8 +260,8 @@
       "t_target_min": "2027-01-01T18:30:00Z",
       "t_target_max": "2027-01-01T21:04:00Z",
       "n_cases": 104,
-      "n_scored": 102,
-      "n_pending": 2,
+      "n_scored": 103,
+      "n_pending": 1,
       "n_no_fix": 0,
       "status": "partial",
       "seal_path": "data/rounds/2026-12-31T22-42Z.json",
