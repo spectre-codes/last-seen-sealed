@@ -1,0 +1,2527 @@
+{
+  "schema": "last-seen-score/1",
+  "round_id": "2027-01-01T13-46Z",
+  "scored_at": "2027-01-02T16:36:50Z",
+  "cases": [
+    {
+      "case_id": "2027-01-01T13-46Z:1301805",
+      "status": "scored",
+      "lat_true": 61.091,
+      "lon_true": -34.5238,
+      "miss_last_seen_km": 17.87,
+      "miss_app_km": 12.32,
+      "found_a": false,
+      "found_b": true,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 12.04,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 12.76,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 13.23,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:1301806",
+      "status": "scored",
+      "lat_true": 56.0584,
+      "lon_true": -20.0262,
+      "miss_last_seen_km": 16.74,
+      "miss_app_km": 11.44,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 12.22,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 12.74,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 11.66,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:23460",
+      "status": "scored",
+      "lat_true": 6.568,
+      "lon_true": 88.3,
+      "miss_last_seen_km": 1.13,
+      "miss_app_km": 59.66,
+      "found_a": true,
+      "found_b": true,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 51.92,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 44.47,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 39.05,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:3201884",
+      "status": "scored",
+      "lat_true": -32.886,
+      "lon_true": -92.6984,
+      "miss_last_seen_km": 20.43,
+      "miss_app_km": 9.42,
+      "found_a": false,
+      "found_b": true,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 9.13,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 9.68,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 8.1,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:4101877",
+      "status": "scored",
+      "lat_true": 28.6752,
+      "lon_true": -33.0784,
+      "miss_last_seen_km": 16.6,
+      "miss_app_km": 15.37,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 14.2,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 13.13,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 11.35,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:4101878",
+      "status": "scored",
+      "lat_true": 21.7636,
+      "lon_true": -59.832,
+      "miss_last_seen_km": 18.28,
+      "miss_app_km": 7.35,
+      "found_a": false,
+      "found_b": true,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 8.53,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 9.76,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 7.58,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:4102506",
+      "status": "scored",
+      "lat_true": 40.9278,
+      "lon_true": -61.2594,
+      "miss_last_seen_km": 32.0,
+      "miss_app_km": 48.98,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 42.08,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 39.75,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 36.31,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:4301638",
+      "status": "scored",
+      "lat_true": 17.7038,
+      "lon_true": 162.6524,
+      "miss_last_seen_km": 19.58,
+      "miss_app_km": 9.68,
+      "found_a": false,
+      "found_b": true,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 6.44,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 3.34,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 2.86,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:4301640",
+      "status": "scored",
+      "lat_true": 15.884,
+      "lon_true": 161.963,
+      "miss_last_seen_km": 29.62,
+      "miss_app_km": 26.73,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 23.33,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 20.88,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 20.41,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:4301641",
+      "status": "scored",
+      "lat_true": 13.7092,
+      "lon_true": -103.596,
+      "miss_last_seen_km": 28.83,
+      "miss_app_km": 12.95,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 9.46,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 7.41,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 7.3,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:4301642",
+      "status": "scored",
+      "lat_true": 14.1704,
+      "lon_true": 161.5408,
+      "miss_last_seen_km": 33.82,
+      "miss_app_km": 16.0,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 16.1,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 17.18,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 18.7,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:4301644",
+      "status": "scored",
+      "lat_true": 16.2548,
+      "lon_true": 178.1156,
+      "miss_last_seen_km": 12.54,
+      "miss_app_km": 12.12,
+      "found_a": true,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 9.25,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 7.12,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 8.09,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:4301645",
+      "status": "scored",
+      "lat_true": 17.8508,
+      "lon_true": 163.1728,
+      "miss_last_seen_km": 36.86,
+      "miss_app_km": 21.99,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 22.06,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 22.56,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 22.91,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:4301646",
+      "status": "scored",
+      "lat_true": 10.3042,
+      "lon_true": -105.371,
+      "miss_last_seen_km": 11.76,
+      "miss_app_km": 2.02,
+      "found_a": true,
+      "found_b": true,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 0.97,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 1.91,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 7.09,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:4301659",
+      "status": "scored",
+      "lat_true": -23.7108,
+      "lon_true": -83.1142,
+      "miss_last_seen_km": 3.84,
+      "miss_app_km": 16.3,
+      "found_a": true,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 14.72,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 13.16,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 13.76,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:4701500",
+      "status": "scored",
+      "lat_true": -27.692,
+      "lon_true": -85.0386,
+      "miss_last_seen_km": 1.3,
+      "miss_app_km": 13.31,
+      "found_a": true,
+      "found_b": true,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 11.42,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 9.71,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 11.32,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:4701501",
+      "status": "scored",
+      "lat_true": -20.3066,
+      "lon_true": -89.2774,
+      "miss_last_seen_km": 4.43,
+      "miss_app_km": 12.25,
+      "found_a": true,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 10.8,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 9.68,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 11.7,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:4701502",
+      "status": "scored",
+      "lat_true": -24.5708,
+      "lon_true": -86.1182,
+      "miss_last_seen_km": 5.24,
+      "miss_app_km": 7.61,
+      "found_a": true,
+      "found_b": true,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 6.0,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 4.4,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 6.17,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:4701503",
+      "status": "scored",
+      "lat_true": -21.5922,
+      "lon_true": -88.6126,
+      "miss_last_seen_km": 3.95,
+      "miss_app_km": 15.56,
+      "found_a": true,
+      "found_b": true,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 13.01,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 10.71,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 11.2,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:4701504",
+      "status": "scored",
+      "lat_true": -18.6804,
+      "lon_true": -83.9088,
+      "miss_last_seen_km": 8.02,
+      "miss_app_km": 13.96,
+      "found_a": true,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 12.76,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 11.72,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 12.83,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:4802553",
+      "status": "scored",
+      "lat_true": -25.2738,
+      "lon_true": -85.8672,
+      "miss_last_seen_km": 4.52,
+      "miss_app_km": 10.49,
+      "found_a": true,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 8.8,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 7.21,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 8.17,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:4802555",
+      "status": "scored",
+      "lat_true": -24.643,
+      "lon_true": -78.522,
+      "miss_last_seen_km": 11.29,
+      "miss_app_km": 6.21,
+      "found_a": true,
+      "found_b": true,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 5.88,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 5.81,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 5.77,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:4802556",
+      "status": "scored",
+      "lat_true": -30.7964,
+      "lon_true": -79.313,
+      "miss_last_seen_km": 2.97,
+      "miss_app_km": 9.23,
+      "found_a": true,
+      "found_b": true,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 7.76,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 6.36,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 6.75,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:5401815",
+      "status": "scored",
+      "lat_true": 10.2066,
+      "lon_true": -117.44,
+      "miss_last_seen_km": 21.55,
+      "miss_app_km": 0.85,
+      "found_a": false,
+      "found_b": true,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 2.43,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 4.93,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 7.51,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:5401816",
+      "status": "scored",
+      "lat_true": 11.527,
+      "lon_true": -142.147,
+      "miss_last_seen_km": 32.19,
+      "miss_app_km": 23.16,
+      "found_a": false,
+      "found_b": true,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 16.77,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 9.37,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 5.4,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:5401817",
+      "status": "scored",
+      "lat_true": 10.8448,
+      "lon_true": -123.3006,
+      "miss_last_seen_km": 4.15,
+      "miss_app_km": 16.81,
+      "found_a": true,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 14.64,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 12.78,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 11.71,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:5401818",
+      "status": "scored",
+      "lat_true": 10.6428,
+      "lon_true": -157.022,
+      "miss_last_seen_km": 22.98,
+      "miss_app_km": 10.18,
+      "found_a": false,
+      "found_b": true,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 6.89,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 5.07,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 8.06,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:5501724",
+      "status": "scored",
+      "lat_true": 6.3858,
+      "lon_true": -97.5258,
+      "miss_last_seen_km": 19.04,
+      "miss_app_km": 14.53,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 13.69,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 13.5,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 18.35,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:5501725",
+      "status": "scored",
+      "lat_true": 11.1368,
+      "lon_true": -155.8108,
+      "miss_last_seen_km": 28.81,
+      "miss_app_km": 0.81,
+      "found_a": false,
+      "found_b": true,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 3.1,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 6.67,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 4.5,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:5501726",
+      "status": "scored",
+      "lat_true": 10.339,
+      "lon_true": -103.5722,
+      "miss_last_seen_km": 17.41,
+      "miss_app_km": 17.24,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 17.02,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 16.9,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 18.0,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:5501727",
+      "status": "scored",
+      "lat_true": 7.7166,
+      "lon_true": -114.097,
+      "miss_last_seen_km": 4.79,
+      "miss_app_km": 23.53,
+      "found_a": true,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 20.93,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 18.82,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 18.38,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:6301691",
+      "status": "scored",
+      "lat_true": 15.3794,
+      "lon_true": 148.1088,
+      "miss_last_seen_km": 33.37,
+      "miss_app_km": 8.58,
+      "found_a": false,
+      "found_b": true,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 4.87,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 5.62,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 6.25,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:6301692",
+      "status": "scored",
+      "lat_true": 24.6728,
+      "lon_true": 179.4502,
+      "miss_last_seen_km": 11.9,
+      "miss_app_km": 10.08,
+      "found_a": false,
+      "found_b": true,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 10.32,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 10.49,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 13.44,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:6301693",
+      "status": "scored",
+      "lat_true": 20.349,
+      "lon_true": 160.8258,
+      "miss_last_seen_km": 11.67,
+      "miss_app_km": 7.77,
+      "found_a": false,
+      "found_b": true,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 6.09,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 4.18,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 2.4,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:6301694",
+      "status": "scored",
+      "lat_true": 18.4468,
+      "lon_true": 166.6098,
+      "miss_last_seen_km": 13.13,
+      "miss_app_km": 9.97,
+      "found_a": false,
+      "found_b": true,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 7.29,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 4.42,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 4.45,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:6301696",
+      "status": "scored",
+      "lat_true": 13.9868,
+      "lon_true": -148.7404,
+      "miss_last_seen_km": 46.8,
+      "miss_app_km": 25.39,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 17.7,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 11.48,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 13.48,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:6301697",
+      "status": "scored",
+      "lat_true": 13.9914,
+      "lon_true": 152.8362,
+      "miss_last_seen_km": 19.57,
+      "miss_app_km": 9.64,
+      "found_a": false,
+      "found_b": true,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 8.69,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 8.34,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 6.34,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:6301698",
+      "status": "scored",
+      "lat_true": 10.554,
+      "lon_true": -109.5896,
+      "miss_last_seen_km": 27.8,
+      "miss_app_km": 17.08,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 12.04,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 8.74,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 10.73,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:6301699",
+      "status": "scored",
+      "lat_true": 8.834,
+      "lon_true": -122.4454,
+      "miss_last_seen_km": 20.86,
+      "miss_app_km": 12.99,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 12.73,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 12.28,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 12.58,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:6301700",
+      "status": "scored",
+      "lat_true": 13.7302,
+      "lon_true": 148.7528,
+      "miss_last_seen_km": 13.97,
+      "miss_app_km": 21.11,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 16.55,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 12.56,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 9.93,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:6501705",
+      "status": "scored",
+      "lat_true": 18.858,
+      "lon_true": 124.3266,
+      "miss_last_seen_km": 24.11,
+      "miss_app_km": 33.02,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 24.73,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 19.85,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 11.21,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:6501707",
+      "status": "scored",
+      "lat_true": 37.3916,
+      "lon_true": 142.1198,
+      "miss_last_seen_km": 129.95,
+      "miss_app_km": 47.88,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 49.93,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 62.02,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 30.33,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:6501708",
+      "status": "scored",
+      "lat_true": 18.6266,
+      "lon_true": 124.8826,
+      "miss_last_seen_km": 36.31,
+      "miss_app_km": 11.79,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 8.81,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 9.14,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 11.16,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:6501710",
+      "status": "scored",
+      "lat_true": 26.1132,
+      "lon_true": 133.3616,
+      "miss_last_seen_km": 26.2,
+      "miss_app_km": 18.79,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 16.72,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 16.53,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 15.57,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:6501711",
+      "status": "scored",
+      "lat_true": 29.8252,
+      "lon_true": 137.4024,
+      "miss_last_seen_km": 44.82,
+      "miss_app_km": 22.33,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 20.63,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 20.55,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 27.56,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:6501712",
+      "status": "scored",
+      "lat_true": 36.024,
+      "lon_true": 155.5662,
+      "miss_last_seen_km": 28.86,
+      "miss_app_km": 25.38,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 20.91,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 18.6,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 21.11,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:6501713",
+      "status": "scored",
+      "lat_true": 18.4944,
+      "lon_true": 124.6082,
+      "miss_last_seen_km": 21.2,
+      "miss_app_km": 21.0,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 16.32,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 11.2,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 15.69,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:6501714",
+      "status": "scored",
+      "lat_true": 32.0812,
+      "lon_true": 128.1732,
+      "miss_last_seen_km": 12.03,
+      "miss_app_km": 34.1,
+      "found_a": true,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 31.39,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 28.32,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 34.67,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:6501715",
+      "status": "scored",
+      "lat_true": 14.3058,
+      "lon_true": 179.9776,
+      "miss_last_seen_km": 15.88,
+      "miss_app_km": 16.38,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 12.24,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 8.51,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 6.75,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:6501716",
+      "status": "scored",
+      "lat_true": 15.2506,
+      "lon_true": 159.821,
+      "miss_last_seen_km": 48.31,
+      "miss_app_km": 12.26,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 16.61,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 20.46,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 23.57,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:6501717",
+      "status": "scored",
+      "lat_true": 10.4612,
+      "lon_true": -120.518,
+      "miss_last_seen_km": 14.36,
+      "miss_app_km": 11.24,
+      "found_a": true,
+      "found_b": true,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 10.07,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 8.9,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 11.75,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:6501718",
+      "status": "scored",
+      "lat_true": 14.7022,
+      "lon_true": -101.3418,
+      "miss_last_seen_km": 11.35,
+      "miss_app_km": 19.23,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 17.27,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 13.56,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 14.01,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:6501719",
+      "status": "scored",
+      "lat_true": 10.6172,
+      "lon_true": -120.2102,
+      "miss_last_seen_km": 13.15,
+      "miss_app_km": 3.65,
+      "found_a": true,
+      "found_b": true,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 2.96,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 3.14,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 7.22,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:6501720",
+      "status": "scored",
+      "lat_true": 10.5052,
+      "lon_true": -103.6356,
+      "miss_last_seen_km": 13.25,
+      "miss_app_km": 8.51,
+      "found_a": true,
+      "found_b": true,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 8.99,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 9.39,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 10.34,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:6501721",
+      "status": "scored",
+      "lat_true": 10.919,
+      "lon_true": -121.3638,
+      "miss_last_seen_km": 15.35,
+      "miss_app_km": 3.98,
+      "found_a": false,
+      "found_b": true,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 2.02,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 2.01,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 5.58,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:6501722",
+      "status": "scored",
+      "lat_true": 8.0722,
+      "lon_true": -153.4294,
+      "miss_last_seen_km": 7.13,
+      "miss_app_km": 29.41,
+      "found_a": true,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 25.58,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 22.32,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 24.43,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:6501723",
+      "status": "scored",
+      "lat_true": 13.1068,
+      "lon_true": -149.623,
+      "miss_last_seen_km": 15.59,
+      "miss_app_km": 19.24,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 15.35,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 11.31,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 12.98,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:6501724",
+      "status": "scored",
+      "lat_true": 13.3286,
+      "lon_true": -152.0234,
+      "miss_last_seen_km": 25.79,
+      "miss_app_km": 12.32,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 7.77,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 4.62,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 6.41,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:6501725",
+      "status": "scored",
+      "lat_true": 11.132,
+      "lon_true": -155.1472,
+      "miss_last_seen_km": 28.72,
+      "miss_app_km": 11.83,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 12.49,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 13.98,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 15.24,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:6501727",
+      "status": "scored",
+      "lat_true": 12.4838,
+      "lon_true": -148.839,
+      "miss_last_seen_km": 1.91,
+      "miss_app_km": 32.75,
+      "found_a": true,
+      "found_b": true,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 28.88,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 24.87,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 26.81,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:6501728",
+      "status": "scored",
+      "lat_true": 12.3004,
+      "lon_true": -140.783,
+      "miss_last_seen_km": 21.4,
+      "miss_app_km": 23.67,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 18.06,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 13.1,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 13.73,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:6501729",
+      "status": "scored",
+      "lat_true": 9.4218,
+      "lon_true": -129.2638,
+      "miss_last_seen_km": 26.16,
+      "miss_app_km": 27.66,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 20.89,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 15.31,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 11.07,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:6501730",
+      "status": "scored",
+      "lat_true": 13.4502,
+      "lon_true": -139.5576,
+      "miss_last_seen_km": 30.28,
+      "miss_app_km": 22.56,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 17.91,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 15.17,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 15.84,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:7810000",
+      "status": "scored",
+      "lat_true": 56.3676,
+      "lon_true": -160.968,
+      "miss_last_seen_km": 9.17,
+      "miss_app_km": 1.96,
+      "found_a": true,
+      "found_b": true,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 2.58,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 3.38,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 3.39,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:7810001",
+      "status": "scored",
+      "lat_true": 56.636,
+      "lon_true": -170.1272,
+      "miss_last_seen_km": 9.03,
+      "miss_app_km": 19.76,
+      "found_a": true,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 17.53,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 16.01,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 17.71,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:7810003",
+      "status": "scored",
+      "lat_true": 56.3454,
+      "lon_true": -163.47121,
+      "miss_last_seen_km": 7.76,
+      "miss_app_km": 8.88,
+      "found_a": false,
+      "found_b": true,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 8.53,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 8.24,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 11.08,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:7810263",
+      "status": "scored",
+      "lat_true": 40.043,
+      "lon_true": -26.4866,
+      "miss_last_seen_km": 22.12,
+      "miss_app_km": 21.84,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 20.44,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 19.22,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 20.47,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:7810443",
+      "status": "scored",
+      "lat_true": 47.66315,
+      "lon_true": -35.90628,
+      "miss_last_seen_km": 12.66,
+      "miss_app_km": 25.99,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 23.77,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 20.19,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 18.9,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:7810452",
+      "status": "scored",
+      "lat_true": -33.91118,
+      "lon_true": 80.61764,
+      "miss_last_seen_km": 1.02,
+      "miss_app_km": 7.96,
+      "found_a": true,
+      "found_b": true,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 6.73,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 5.75,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 7.69,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:7810453",
+      "status": "scored",
+      "lat_true": -35.50597,
+      "lon_true": 68.00952,
+      "miss_last_seen_km": 15.19,
+      "miss_app_km": 26.95,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 24.87,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 23.12,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 26.44,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:7810735",
+      "status": "scored",
+      "lat_true": 51.02776,
+      "lon_true": -163.22385,
+      "miss_last_seen_km": 13.18,
+      "miss_app_km": 18.47,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 16.72,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 14.68,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 18.47,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:7810736",
+      "status": "scored",
+      "lat_true": 52.58002,
+      "lon_true": -134.22647,
+      "miss_last_seen_km": 30.26,
+      "miss_app_km": 41.37,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 40.01,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 38.59,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 41.78,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:7810737",
+      "status": "scored",
+      "lat_true": 50.4435,
+      "lon_true": -131.27452,
+      "miss_last_seen_km": 19.37,
+      "miss_app_km": 5.96,
+      "found_a": false,
+      "found_b": true,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 7.37,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 9.31,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 8.2,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:7810739",
+      "status": "scored",
+      "lat_true": 51.37553,
+      "lon_true": -141.53283,
+      "miss_last_seen_km": 14.81,
+      "miss_app_km": 12.61,
+      "found_a": true,
+      "found_b": true,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 9.21,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 5.88,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 6.91,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:7810740",
+      "status": "scored",
+      "lat_true": 51.38974,
+      "lon_true": -161.25753,
+      "miss_last_seen_km": 10.21,
+      "miss_app_km": 14.57,
+      "found_a": true,
+      "found_b": true,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 11.18,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 8.45,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 8.58,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:7810741",
+      "status": "scored",
+      "lat_true": 47.89673,
+      "lon_true": -128.93555,
+      "miss_last_seen_km": 7.57,
+      "miss_app_km": 7.05,
+      "found_a": true,
+      "found_b": true,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 5.28,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 3.4,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 3.91,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:7810743",
+      "status": "scored",
+      "lat_true": 49.40974,
+      "lon_true": -137.7258,
+      "miss_last_seen_km": 7.56,
+      "miss_app_km": 8.78,
+      "found_a": true,
+      "found_b": true,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 7.66,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 7.03,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 7.85,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:7810746",
+      "status": "scored",
+      "lat_true": 52.62736,
+      "lon_true": -134.70296,
+      "miss_last_seen_km": 30.06,
+      "miss_app_km": 52.27,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 50.63,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 46.71,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 51.05,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:7810747",
+      "status": "scored",
+      "lat_true": 58.07223,
+      "lon_true": -138.50039,
+      "miss_last_seen_km": 38.4,
+      "miss_app_km": 17.53,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 19.05,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 19.43,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 21.41,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:7810748",
+      "status": "scored",
+      "lat_true": 51.1728,
+      "lon_true": -160.12599,
+      "miss_last_seen_km": 12.01,
+      "miss_app_km": 23.47,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 19.47,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 14.76,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 15.8,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:7810749",
+      "status": "scored",
+      "lat_true": 46.54084,
+      "lon_true": -144.34248,
+      "miss_last_seen_km": 7.49,
+      "miss_app_km": 19.02,
+      "found_a": true,
+      "found_b": true,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 15.56,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 12.42,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 14.35,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:7810750",
+      "status": "scored",
+      "lat_true": 49.07809,
+      "lon_true": -134.62263,
+      "miss_last_seen_km": 6.04,
+      "miss_app_km": 7.93,
+      "found_a": true,
+      "found_b": true,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 6.02,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 4.46,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 5.56,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:7810751",
+      "status": "scored",
+      "lat_true": 46.2745,
+      "lon_true": -134.46385,
+      "miss_last_seen_km": 3.94,
+      "miss_app_km": 10.19,
+      "found_a": true,
+      "found_b": true,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 8.4,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 6.84,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 7.86,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:7810752",
+      "status": "scored",
+      "lat_true": 50.00691,
+      "lon_true": -128.87138,
+      "miss_last_seen_km": 16.16,
+      "miss_app_km": 6.72,
+      "found_a": false,
+      "found_b": true,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 3.45,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 2.48,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 8.9,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:7810754",
+      "status": "scored",
+      "lat_true": 48.09649,
+      "lon_true": -139.86571,
+      "miss_last_seen_km": 6.1,
+      "miss_app_km": 18.44,
+      "found_a": true,
+      "found_b": true,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 15.41,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 12.31,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 13.69,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:7810882",
+      "status": "scored",
+      "lat_true": -10.97395,
+      "lon_true": 67.96135,
+      "miss_last_seen_km": 56.25,
+      "miss_app_km": 16.64,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 21.03,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 25.8,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 29.59,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:7810885",
+      "status": "scored",
+      "lat_true": -2.81474,
+      "lon_true": 63.02265,
+      "miss_last_seen_km": 15.48,
+      "miss_app_km": 27.98,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 25.16,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 23.08,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 19.09,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:7810887",
+      "status": "scored",
+      "lat_true": -5.53779,
+      "lon_true": 64.99766,
+      "miss_last_seen_km": 68.54,
+      "miss_app_km": 16.49,
+      "found_a": false,
+      "found_b": true,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 5.86,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 5.21,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 17.6,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:7810888",
+      "status": "scored",
+      "lat_true": -5.02817,
+      "lon_true": 64.22517,
+      "miss_last_seen_km": 54.82,
+      "miss_app_km": 9.97,
+      "found_a": false,
+      "found_b": true,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 1.52,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 6.52,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 17.26,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:7810889",
+      "status": "scored",
+      "lat_true": -5.91669,
+      "lon_true": 65.08724,
+      "miss_last_seen_km": 81.18,
+      "miss_app_km": 5.69,
+      "found_a": false,
+      "found_b": true,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 7.93,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 17.65,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 27.78,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:7810890",
+      "status": "scored",
+      "lat_true": 8.48524,
+      "lon_true": 66.60251,
+      "miss_last_seen_km": 14.15,
+      "miss_app_km": 30.95,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 27.39,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 24.29,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 18.61,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:7810892",
+      "status": "scored",
+      "lat_true": 7.59476,
+      "lon_true": 54.56427,
+      "miss_last_seen_km": 5.65,
+      "miss_app_km": 23.04,
+      "found_a": true,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 19.45,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 16.83,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 14.97,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:7810894",
+      "status": "scored",
+      "lat_true": 9.12057,
+      "lon_true": 58.11536,
+      "miss_last_seen_km": 25.5,
+      "miss_app_km": 3.03,
+      "found_a": false,
+      "found_b": true,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 5.18,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 7.7,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 8.52,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:7810895",
+      "status": "scored",
+      "lat_true": 5.17744,
+      "lon_true": 55.80713,
+      "miss_last_seen_km": 49.32,
+      "miss_app_km": 12.97,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 17.18,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 21.97,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 22.26,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:7810897",
+      "status": "scored",
+      "lat_true": 9.68475,
+      "lon_true": 55.52347,
+      "miss_last_seen_km": 21.02,
+      "miss_app_km": 5.82,
+      "found_a": false,
+      "found_b": true,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 2.27,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 1.1,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 3.89,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:7810902",
+      "status": "scored",
+      "lat_true": 2.9976,
+      "lon_true": 48.95743,
+      "miss_last_seen_km": 3.18,
+      "miss_app_km": 27.96,
+      "found_a": true,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 24.08,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 20.49,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 11.38,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:7810904",
+      "status": "scored",
+      "lat_true": 15.21394,
+      "lon_true": 80.74463,
+      "miss_last_seen_km": 105.46,
+      "miss_app_km": 67.96,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 70.63,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 77.3,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 66.0,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:7810907",
+      "status": "scored",
+      "lat_true": 17.33199,
+      "lon_true": 83.80616,
+      "miss_last_seen_km": 11.27,
+      "miss_app_km": 15.57,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 15.28,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 13.32,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 12.35,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:7810909",
+      "status": "scored",
+      "lat_true": 12.31245,
+      "lon_true": 83.19759,
+      "miss_last_seen_km": 33.55,
+      "miss_app_km": 7.24,
+      "found_a": false,
+      "found_b": true,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 3.23,
+          "found": true
+        },
+        "part_way_75": {
+          "miss_km": 3.38,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 5.09,
+          "found": true
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:7810991",
+      "status": "scored",
+      "lat_true": 29.27507,
+      "lon_true": -73.91971,
+      "miss_last_seen_km": 63.3,
+      "miss_app_km": 23.06,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 25.22,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 31.41,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 28.26,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:7810993",
+      "status": "scored",
+      "lat_true": 26.10503,
+      "lon_true": -74.67568,
+      "miss_last_seen_km": 30.38,
+      "miss_app_km": 36.11,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 34.07,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 30.94,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 35.5,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:7810995",
+      "status": "scored",
+      "lat_true": 38.3842,
+      "lon_true": 5.501,
+      "miss_last_seen_km": 18.5,
+      "miss_app_km": 27.28,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 22.28,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 18.69,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 19.19,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:7810998",
+      "status": "scored",
+      "lat_true": 37.6914,
+      "lon_true": 11.721,
+      "miss_last_seen_km": 19.66,
+      "miss_app_km": 13.61,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 12.39,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 9.98,
+          "found": true
+        },
+        "next-method-1": {
+          "miss_km": 14.75,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:7810999",
+      "status": "scored",
+      "lat_true": 38.0034,
+      "lon_true": 6.571,
+      "miss_last_seen_km": 33.95,
+      "miss_app_km": 36.57,
+      "found_a": false,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 35.15,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 33.1,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 38.28,
+          "found": false
+        }
+      }
+    },
+    {
+      "case_id": "2027-01-01T13-46Z:7811000",
+      "status": "scored",
+      "lat_true": 40.473,
+      "lon_true": 6.9436,
+      "miss_last_seen_km": 12.29,
+      "miss_app_km": 21.98,
+      "found_a": true,
+      "found_b": false,
+      "alt_scores": {
+        "plain_current": {
+          "miss_km": 19.04,
+          "found": false
+        },
+        "part_way_75": {
+          "miss_km": 16.82,
+          "found": false
+        },
+        "next-method-1": {
+          "miss_km": 18.64,
+          "found": false
+        }
+      }
+    }
+  ]
+}
